@@ -1,0 +1,310 @@
+{
+  "date": "2026-12-05",
+  "code": "SbS",
+  "group": "swiateczny",
+  "found": "2026-11-28",
+  "feedVersion": "2026-11-28 05:53:23",
+  "depots": {
+    "R-1": "R-1 Woronicza (dawne R-7)",
+    "R-2": "R-2 Kleszczowa (dawne R-11)",
+    "R-3": "R-3 Ostrobramska (dawne R-10)",
+    "R-6": "R-6 Płochocińska (dawne R-14)",
+    "Relobus": "Relobus",
+    "Mokotów": "R-3 Mokotów (tramwaje)",
+    "Żoliborz": "R-4 Żoliborz (tramwaje)"
+  },
+  "trams": [
+    "16",
+    "76"
+  ],
+  "changes": [
+    {
+      "date": "2026-12-05",
+      "line": "16",
+      "brigade": "3",
+      "group": "swiateczny",
+      "old": "Mokotów",
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "16",
+      "brigade": "5",
+      "group": "swiateczny",
+      "old": "Mokotów",
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "16",
+      "brigade": "6",
+      "group": "swiateczny",
+      "old": "Mokotów",
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "16",
+      "brigade": "11",
+      "group": "swiateczny",
+      "old": "Mokotów",
+      "new": null
+    },
+    {
+      "date": "2026-12-05",
+      "line": "16",
+      "brigade": "12",
+      "group": "swiateczny",
+      "old": "Żoliborz",
+      "new": null
+    },
+    {
+      "date": "2026-12-05",
+      "line": "16",
+      "brigade": "13",
+      "group": "swiateczny",
+      "old": "Żoliborz",
+      "new": null
+    },
+    {
+      "date": "2026-12-05",
+      "line": "16",
+      "brigade": "14",
+      "group": "swiateczny",
+      "old": "Mokotów",
+      "new": null
+    },
+    {
+      "date": "2026-12-05",
+      "line": "16",
+      "brigade": "15",
+      "group": "swiateczny",
+      "old": "Mokotów",
+      "new": null
+    },
+    {
+      "date": "2026-12-05",
+      "line": "16",
+      "brigade": "16",
+      "group": "swiateczny",
+      "old": "Żoliborz",
+      "new": null
+    },
+    {
+      "date": "2026-12-05",
+      "line": "16",
+      "brigade": "17",
+      "group": "swiateczny",
+      "old": "Mokotów",
+      "new": null
+    },
+    {
+      "date": "2026-12-05",
+      "line": "76",
+      "brigade": "1",
+      "group": "swiateczny",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "76",
+      "brigade": "2",
+      "group": "swiateczny",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "76",
+      "brigade": "3",
+      "group": "swiateczny",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "76",
+      "brigade": "4",
+      "group": "swiateczny",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "76",
+      "brigade": "5",
+      "group": "swiateczny",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "76",
+      "brigade": "6",
+      "group": "swiateczny",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "76",
+      "brigade": "7",
+      "group": "swiateczny",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "76",
+      "brigade": "8",
+      "group": "swiateczny",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "104",
+      "brigade": "1",
+      "group": "swiateczny",
+      "old": "Relobus",
+      "new": "R-6"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "104",
+      "brigade": "2",
+      "group": "swiateczny",
+      "old": "Relobus",
+      "new": "R-6"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "130",
+      "brigade": "1",
+      "group": "swiateczny",
+      "old": "R-1",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "130",
+      "brigade": "2",
+      "group": "swiateczny",
+      "old": "R-1",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "130",
+      "brigade": "3",
+      "group": "swiateczny",
+      "old": "R-1",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "154",
+      "brigade": "2",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": "R-1"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "154",
+      "brigade": "3",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": "R-1"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "154",
+      "brigade": "4",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": "R-1"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "157",
+      "brigade": "4",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": "R-1"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "157",
+      "brigade": "5",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": "R-1"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "161",
+      "brigade": "1",
+      "group": "swiateczny",
+      "old": "R-3",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "161",
+      "brigade": "2",
+      "group": "swiateczny",
+      "old": "R-3",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "161",
+      "brigade": "3",
+      "group": "swiateczny",
+      "old": "R-3",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "219",
+      "brigade": "1",
+      "group": "swiateczny",
+      "old": "R-3",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "219",
+      "brigade": "2",
+      "group": "swiateczny",
+      "old": "R-3",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "219",
+      "brigade": "3",
+      "group": "swiateczny",
+      "old": "R-3",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "239",
+      "brigade": "1",
+      "group": "swiateczny",
+      "old": "R-1",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-05",
+      "line": "239",
+      "brigade": "2",
+      "group": "swiateczny",
+      "old": "R-1",
+      "new": "Relobus"
+    }
+  ]
+}

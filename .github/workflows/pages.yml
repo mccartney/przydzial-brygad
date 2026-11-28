@@ -19,18 +19,27 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write  # commits zmiany/ back to main
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Build table
+      - name: Build site
         run: python3 build.py
-      - name: Assemble site
+      # One file per change date, kept in the repo so that a date stays listed once the
+      # feed has moved past it. A push with GITHUB_TOKEN starts no new run.
+      - name: Keep change dates
+        if: github.repository == 'mccartney/przydzial-brygad' && github.ref == 'refs/heads/main'
         run: |
-          mkdir -p public
-          cp przydzial.html public/index.html
-          cp brygady.json public/brygady.json
+          git add zmiany
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -q -m "Zmiany przydziału z feedu $(date -u +%F)"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public
@@ -67,7 +76,8 @@ jobs:
           aws-region: eu-west-1
       - name: Upload to 436.pl
         run: |
-          for f in index.html brygady.json; do
+          for f in index.html brygady.json zmiany.html; do
             aws s3 cp "public/$f" "s3://436-pl-site/przydzial-brygad/$f" --cache-control 'max-age=300'
           done
+          aws s3 cp public/zmiany "s3://436-pl-site/przydzial-brygad/zmiany" --recursive --cache-control 'max-age=300'
           aws cloudfront create-invalidation --distribution-id EGD7JSNH7M1YA --paths '/przydzial-brygad/*'

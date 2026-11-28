@@ -27,6 +27,7 @@ import html
 import io
 import json
 import re
+import shutil
 import sys
 import urllib.parse
 import urllib.request
@@ -40,7 +41,10 @@ FEED_URL = "https://436.pl/gtfs/warsaw.zip"
 USER_AGENT = "przydzial-brygad (+https://github.com/mccartney/przydzial-brygad)"
 FEED_FILE = Path("warsaw.zip")
 DATA = Path("brygady.json")
-OUT = Path("przydzial.html")
+# One file per change date, committed so that a date stays listed once the feed has moved
+# past it; see store_changes.
+CHANGES_DIR = Path("zmiany")
+SITE = Path("public")
 
 BUS_ROUTE_TYPE = "3"
 TRAM_ROUTE_TYPE = "0"
@@ -167,6 +171,77 @@ DEPOT_FULL = {}  # short label -> "R-1 Woronicza", filled while parsing
 # column has changed shape or the DEPOTS codes have been renamed underneath us.
 MIN_LINES = 200
 MIN_COVERAGE = 0.90
+
+
+CSS = """\
+  :root { font-family: -apple-system, system-ui, sans-serif; }
+  body { margin: 24px; color: #1b1b1b; }
+  .h436 { margin-bottom: 14px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #666; font-size: 13px; margin-bottom: 3px; }
+  .sub a { color: #06c; }
+  .tools { margin: 14px 0 0; }
+  #q { font: inherit; font-size: 13px; padding: 5px 9px; width: 220px;
+    border: 1px solid #ccc; border-radius: 5px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+    gap: 10px; margin-top: 12px; font-size: 13px; }
+  .card { border: 1px solid #e2e2e2; border-radius: 8px; padding: 7px 10px 8px;
+    background: #fff; }
+  .card h2 { margin: 0 0 4px; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .card h2 a { color: inherit; text-decoration: none; }
+  .card[data-m="tram"] h2 a { color: #b60000; }
+  .card h2 a:hover, .card[data-m="tram"] h2 a:hover { color: #06c; text-decoration: underline; }
+  .card h2 a:focus-visible { outline: 2px solid #06c; outline-offset: 2px; border-radius: 2px; }
+  .days, .modes { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
+  .days button, .modes button, .modes a { font: inherit; font-size: 13px; padding: 4px 10px; cursor: pointer;
+    border: 1px solid #ccc; border-radius: 5px; background: #fff; color: inherit; }
+  .days button:hover, .modes button:hover, .modes a:hover { border-color: #06c; }
+  .modes a { text-decoration: none; }
+  .days button[aria-pressed="true"], .modes button[aria-pressed="true"] { background: #06c; border-color: #06c; color: #fff; }
+  .days button.today::after { content: "dziś"; margin-left: 6px; font-size: 10px;
+    font-weight: 600; text-transform: uppercase; opacity: .7; }
+  .hol { font-size: 11px; opacity: .75; }
+  .v { padding: 2px 0; }
+  .dt { color: #999; font-size: 11px; font-weight: 600; cursor: help; white-space: nowrap; }
+  .none { color: #bbb; line-height: 19px; }
+  [hidden] { display: none !important; }
+  .g { display: flex; align-items: baseline; margin: 1px 0; line-height: 1.5; }
+  .d { flex: none; display: inline-block; min-width: 3.4em; margin-right: 6px; padding: 0 6px;
+    border-radius: 4px; font-size: 11px; font-weight: 600; text-align: center;
+    border: 1px solid rgba(0,0,0,0.10); }
+  .vt { display: inline-block; padding: 0 3px; border: 1px solid #ccc; border-radius: 3px;
+    color: #777; font-size: 10px; font-weight: 600; line-height: 1.3; cursor: help; }
+  .card h2 .vt { margin-left: 6px; vertical-align: 2px; }
+  .legend { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; }
+  .leg { display: inline-flex; align-items: center; gap: 5px; font: inherit; color: inherit;
+    padding: 2px 6px; margin: -2px -6px; border: 1px solid transparent; border-radius: 5px;
+    background: none; cursor: pointer; }
+  .leg:hover { border-color: #ccc; }
+  .leg[aria-pressed="true"] { border-color: #06c; background: #eef4ff; }
+  .legend.on .leg[aria-pressed="false"] { opacity: .45; }
+  .sw { width: 13px; height: 13px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.12);
+    display: inline-block; }
+  .cnt { color: #999; }
+  .changes { margin: 8px 0 0; padding-left: 20px; font-size: 13px; line-height: 1.9; }
+  .changes .d { min-width: 0; margin: 0; }
+  .changes .dt { line-height: inherit; }
+  .was { color: #999; }
+  .tabs { display: flex; gap: 6px; margin: 10px 0 0; }
+  .tabs button { font: inherit; font-size: 13px; padding: 4px 10px; cursor: pointer;
+    border: 1px solid #ccc; border-radius: 5px; background: #fff; color: inherit; }
+  .tabs button:hover { border-color: #06c; }
+  .tabs button[aria-selected="true"] { background: #06c; border-color: #06c; color: #fff; }
+  .cg h3 { font-size: 14px; margin: 16px 0 2px; display: flex; align-items: center; gap: 6px; }
+  .cg h3 .cnt { margin-left: 2px; font-weight: 400; font-size: 12px; }
+  .cl h4 { font-size: 12px; font-weight: 600; color: #666; margin: 6px 0 0; }
+  .cl .changes { margin-top: 0; }
+  .foot { margin-top: 14px; color: #777; font-size: 12px; line-height: 1.6; }
+  .chl { margin-top: 18px; font-size: 14px; }
+  .dates { list-style: none; padding: 0; margin: 14px 0 0; font-size: 14px; line-height: 2; }
+  .dates a { color: #06c; font-weight: 600; }
+  .modes button[aria-pressed="true"] .cnt { color: inherit; opacity: .75; }
+  .foot a { color: #06c; }
+"""
 
 
 class Feed:
@@ -558,42 +633,166 @@ def short_date(iso):
     return f"{d.day}.{d.month:02d}"
 
 
-def build_changes(payload):
-    """The list under the cards, in two tabs over the same changes.
+def page(title, body):
+    """A whole page: the shared head and 436.pl header around `body`."""
+    return f"""<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<link rel="stylesheet" href="https://436.pl/_/436.css">
+<style>
+{CSS}</style></head>
+<body>
+  <header class="h436"><a href="https://436.pl/"><img src="https://436.pl/436.png" alt="436"
+    width="480" height="289">.pl/</a><span>przydzial-brygad/</span></header>
+{body}
+</body></html>
+"""
 
-    By line: '116/01, 03 DP od 12.10: R-1 → R-2', one item per line, day group, date and
-    kind of change, with all the brigades it hits; brigades shared by several lines get an
-    item of their own, '411+502 / 721, 722'. By operator: a block per depot or
-    operator, listing what it takes over ('116/01, 03 DP od 12.10: z R-1') and what it
-    gives up ('… do R-2'), so a change between two of them shows in both blocks."""
-    changes = payload.get("changes")
-    editions = payload.get("editions")
-    if changes is None or not editions:
-        return ""
-    full_name = payload["depots"]
-    trams = set(payload.get("trams", ()))
-    group_name = {k: t for k, t, _ in DAY_GROUPS}
-    # Changes come sorted by date, line, brigade, so each group's brigades come out sorted.
-    grouped = {}
+
+def store_changes(changes, edition_codes, payload):
+    """Write each change date's changes to zmiany/<date>.json, over what an earlier build found.
+
+    The files are kept across builds (CI commits them), so a date stays listed after the
+    feed has moved past it. `edition_codes` is {date: day-type code} of the feed's editions.
+
+    The changes dated D come mostly from D's edition held against the one a week before.
+    The feed starts at its own build day, so that older edition leaves it about a week
+    before D; from then on a build only sees what later editions date back to D, a subset
+    or nothing. A date's file is therefore (over)written only while the week-earlier
+    edition is still in the feed, or the first time the date turns up at all. While it is,
+    a date that comes out with no changes any more loses its file: ZTM has taken them back.
+    """
+    have = set(edition_codes.items())
+    trams = set(payload["trams"])
+    by_date = {}
     for c in changes:
-        if c["date"] != "2026-12-01":
-            continue        
-        grouped.setdefault((c["date"], c["line"], c["group"], c["old"], c["new"]), []).append(c["brigade"])
-    group_order = [k for k, _t, _codes in DAY_GROUPS]
-    rows = sorted(grouped.items(), key=lambda kv: (
-        line_sort(kv[0][1]), kv[0][0], group_order.index(kv[0][2]), brigade_sort(kv[1][0]) + (kv[1][0],)))
+        by_date.setdefault(c["date"], []).append(c)
+    CHANGES_DIR.mkdir(exist_ok=True)
+    for date, code in sorted(edition_codes.items()):
+        path = CHANGES_DIR / f"{date}.json"
+        before = (datetime.date.fromisoformat(date) - datetime.timedelta(days=7)).isoformat()
+        compared = (before, code) in have
+        found = by_date.get(date)
+        if found and (compared or not path.exists()):
+            labels = {part for c in found for side in (c["old"], c["new"]) if side
+                      for part in side.split(" / ")}
+            entry = {
+                "date": date,
+                "code": code,
+                "group": found[0]["group"],
+                "found": payload["generated"],
+                "feedVersion": payload["feedVersion"],
+                "depots": {label: payload["depots"].get(label, label)
+                           for label in sorted(labels, key=depot_sort)},
+                "trams": sorted({line for c in found for line in c["line"].split("+") if line in trams},
+                                key=line_sort),
+                "changes": found,
+            }
+            path.write_text(json.dumps(entry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"  {path}: {len(found)} changes", file=sys.stderr)
+        elif found:
+            print(f"  {path}: kept; {len(found)} changes found, but {before} has left the feed",
+                  file=sys.stderr)
+        elif compared and path.exists():
+            path.unlink()
+            print(f"  {path}: removed, no changes any more", file=sys.stderr)
 
-    def item(ops, date, line, group, brigades, what):
-        return (f'<li data-o="|{html.escape("|".join(ops))}|" data-m="{line_mode(line, trams)}">'
+
+def load_changes():
+    """Every stored change date, newest first."""
+    return [json.loads(p.read_text(encoding="utf-8"))
+            for p in sorted(CHANGES_DIR.glob("*.json"), reverse=True)]
+
+
+def long_date(iso, code):
+    """'nd 6 grudnia 2026', plus the timetable a holiday runs on."""
+    d = datetime.date.fromisoformat(iso)
+    text = f"{WEEKDAY_SHORT[d.weekday()]} {d.day} {MONTH_GENITIVE[d.month - 1]} {d.year}"
+    if code != USUAL_CODE[d.weekday()]:
+        text += f' <span class="hol">rozkład {CODE_NAME[code]}</span>'
+    return text
+
+
+def day_tag(group):
+    name = {k: t for k, t, _ in DAY_GROUPS}[group]
+    return f'<span class="dt" title="{html.escape(name)}">{DAY_SHORT[group]}</span>'
+
+
+def brigades_count(n):
+    """'1 brygada', '3 brygady', '12 brygad', '22 brygady'."""
+    if n == 1:
+        return "1 brygada"
+    few = n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14)
+    return f"{n} brygady" if few else f"{n} brygad"
+
+
+def mode_counts(entry):
+    """(bus brigades, tram brigades) a stored date changes."""
+    trams = set(entry["trams"])
+    n_tram = sum(line_mode(c["line"], trams) == "tram" for c in entry["changes"])
+    return len(entry["changes"]) - n_tram, n_tram
+
+
+def count_note(entry):
+    """'40 brygad (autobusy 30, tramwaje 10)', '36 brygad (tramwaje)'."""
+    n_bus, n_tram = mode_counts(entry)
+    if n_bus and n_tram:
+        return f"{brigades_count(n_bus + n_tram)} (autobusy {n_bus}, tramwaje {n_tram})"
+    return f"{brigades_count(n_bus + n_tram)} ({'tramwaje' if n_tram else 'autobusy'})"
+
+
+def changes_link(dated, today):
+    """The main page's line under the cards, pointing to the changes page and the dates
+    still ahead."""
+    ahead = sorted((e for e in dated if e["date"] >= today), key=lambda e: e["date"])
+    links = ", ".join(f'<a href="zmiany/{e["date"]}.html">od {short_date(e["date"])}</a> '
+                      f'{day_tag(e["group"])}' for e in ahead)
+    return (f'<div class="sub chl"><a href="zmiany.html">Zmiany przydziału</a>'
+            f'{": " + links if links else ""}</div>')
+
+
+def build_changes_index(dated):
+    """zmiany.html: every stored change date, newest first, each linking to its own page."""
+    items = []
+    for e in dated:
+        items.append(
+            f'<li><a href="zmiany/{e["date"]}.html">Zmiany od {e["date"]}</a> {day_tag(e["group"])}</li>')
+    listing = f'<ul class="dates">{"".join(items)}</ul>' if items else '<div class="sub">Brak zmian.</div>'
+    body = f"""  <h1>Zmiany przydziału brygad</h1>
+  <div class="sub"><a href="./">← przydział brygad</a></div>
+  <div class="sub">Daty, od których zmienia się zakład lub przewoźnik obsługujący brygady.
+    Każdą edycję rozkładu porównujemy z tym samym dniem tygodnia tydzień wcześniej.</div>
+  {listing}"""
+    return page("Zmiany przydziału brygad WTP", body)
+
+
+def build_changes_page(entry):
+    """zmiany/<date>.html: one date's changes, in two tabs over the same changes.
+
+    By line: '116/01, 03: R-1 → R-2', one item per line and kind of change, with all the
+    brigades it hits; brigades shared by several lines get an item of their own,
+    '411+502 / 721, 722'. By operator: a block per depot or operator, listing what it takes
+    over ('116/01, 03: z R-1') and what it gives up ('… do R-2'), so a change between two
+    of them shows in both blocks."""
+    full_name = entry["depots"]
+    trams = set(entry["trams"])
+    # Changes come sorted by line, brigade, so each item's brigades come out sorted.
+    grouped = {}
+    for c in entry["changes"]:
+        grouped.setdefault((c["line"], c["old"], c["new"]), []).append(c["brigade"])
+    rows = sorted(grouped.items(), key=lambda kv: (
+        line_sort(kv[0][0]), brigade_sort(kv[1][0]) + (kv[1][0],)))
+
+    def item(ops, line, brigades, what):
+        return (f'<li data-m="{line_mode(line, trams)}">'
                 f'<b>{html.escape(line)}{" / " if "+" in line else "/"}'
-                f'{html.escape(", ".join(brigades))}</b> '
-                f'<span class="dt" title="{html.escape(group_name[group])}">{DAY_SHORT[group]}</span> '
-                f'od {short_date(date)}: {what}</li>')
+                f'{html.escape(", ".join(brigades))}</b>: {what}</li>')
 
     by_line = []
     # operator -> ([items it takes over], [items it gives up], brigades in, brigades out)
     by_op = {}
-    for (date, line, group, old, new), brigades in rows:
+    for (line, old, new), brigades in rows:
         old_badge = old and depot_badge(old, full_name)
         new_badge = new and depot_badge(new, full_name)
         if old and new:
@@ -604,19 +803,17 @@ def build_changes(payload):
             what = f"likwidacja <span class=\"was\">(było {old_badge})</span>"
         old_parts = old.split(" / ") if old else []
         new_parts = new.split(" / ") if new else []
-        by_line.append(item(old_parts + new_parts, date, line, group, brigades, what))
+        by_line.append(item(old_parts + new_parts, line, brigades, what))
         # A part on both sides (R-1 → R-1 / R-2) neither gains nor loses the brigade.
         for part in new_parts:
             if part not in old_parts:
                 gains = by_op.setdefault(part, [[], [], 0, 0])
-                gains[0].append(item([part], date, line, group, brigades,
-                                     f"z {old_badge}" if old else "nowa brygada"))
+                gains[0].append(item([part], line, brigades, f"z {old_badge}" if old else "nowa brygada"))
                 gains[2] += len(brigades)
         for part in old_parts:
             if part not in new_parts:
                 losses = by_op.setdefault(part, [[], [], 0, 0])
-                losses[1].append(item([part], date, line, group, brigades,
-                                      f"do {new_badge}" if new else "likwidacja"))
+                losses[1].append(item([part], line, brigades, f"do {new_badge}" if new else "likwidacja"))
                 losses[3] += len(brigades)
 
     blocks = []
@@ -627,27 +824,101 @@ def build_changes(payload):
             f'<ul class="changes">{"".join(items)}</ul></div>'
             for title, items, n in (("przejmuje", gains, n_in), ("oddaje", losses, n_out)) if items)
         blocks.append(
-            f'<div class="cg" data-o="|{html.escape(op)}|" data-m="{depot_mode(op)}"><h3><span class="sw" '
+            f'<div class="cg"><h3><span class="sw" '
             f'style="background:{DEPOT_COLOR.get(op, DEPOT_COLOR[UNKNOWN])}"></span>'
             f'{html.escape(full_name.get(op, op))} <span class="cnt">+{n_in} −{n_out}</span></h3>'
             f'{lists}</div>')
 
-    span = f"{short_date(editions[0])}–{short_date(editions[-1])}"
-    if not by_line:
-        body = '<div class="sub">Brak zmian.</div>'
-    else:
-        body = f"""<div class="tabs" role="tablist" aria-label="Grupowanie zmian">
-      <button type="button" role="tab" id="tab-line" aria-controls="ch-line" aria-selected="true">wg linii</button>
-      <button type="button" role="tab" id="tab-op" aria-controls="ch-op" aria-selected="false" tabindex="-1">wg zakładu / przewoźnika</button>
-    </div>
-    <div id="ch-line" role="tabpanel" aria-labelledby="tab-line"><ul class="changes">{"".join(by_line)}</ul></div>
-    <div id="ch-op" role="tabpanel" aria-labelledby="tab-op" hidden>{"".join(blocks)}</div>"""
-    return f"""<section>
-    <h2 class="sec">Zmiany przydziału</h2>
-    <div class="sub">Rozkłady w feedzie: {span}. Każdą edycję porównujemy z tym samym dniem
-      tygodnia tydzień wcześniej. Liczby przy zakładach to brygady (osobno dla DP i DŚ).</div>
-    {body}
-  </section>"""
+    # Both kinds of lines changing: a switch, as on the main page. Otherwise all is shown.
+    n_bus, n_tram = mode_counts(entry)
+    modes = ""
+    if n_bus and n_tram:
+        modes = '<nav class="modes" aria-label="Rodzaj linii">' + "".join(
+            f'<button type="button" data-m="{m}" aria-pressed="false">{t} <span class="cnt">{n}</span></button>'
+            for m, t, n in (("bus", "autobusy", n_bus), ("tram", "tramwaje", n_tram))) + "</nav>"
+    title = f"Zmiany od {entry['date']} {DAY_SHORT[entry['group']]}"
+    body = f"""  <h1>Zmiany od {entry["date"]} {day_tag(entry["group"])}</h1>
+  <div class="sub"><a href="../">← przydział brygad</a> · <a href="../zmiany.html">wszystkie zmiany</a></div>
+  <div class="sub">{long_date(entry["date"], entry["code"])} · {count_note(entry)}</div>
+  <div class="sub">Wykryte {entry["found"]} w feedzie {html.escape(entry["feedVersion"] or "?")}.
+    Każdą edycję rozkładu porównujemy z tym samym dniem tygodnia tydzień wcześniej, a zmianę
+    datujemy od pierwszego dnia, od którego nowy stan obowiązuje bez przerwy.
+    Liczby przy zakładach to brygady.</div>
+  {modes}
+  <div class="tools"><input id="q" type="search" placeholder="filtruj: numer linii lub zakład"></div>
+  <div class="tabs" role="tablist" aria-label="Grupowanie zmian">
+    <button type="button" role="tab" id="tab-line" aria-controls="ch-line" aria-selected="true">wg linii</button>
+    <button type="button" role="tab" id="tab-op" aria-controls="ch-op" aria-selected="false" tabindex="-1">wg zakładu / przewoźnika</button>
+  </div>
+  <div id="ch-line" role="tabpanel" aria-labelledby="tab-line"><ul class="changes">{"".join(by_line)}</ul></div>
+  <div id="ch-op" role="tabpanel" aria-labelledby="tab-op" hidden>{"".join(blocks)}</div>
+  <div class="foot">
+    Dane: <a href="https://ztm.waw.pl">ZTM Warszawa</a> ·
+    GTFS: <a href="https://github.com/mccartney/WarsawGTFS">mccartney/WarsawGTFS</a>
+  </div>
+<script>{CHANGES_JS}</script>"""
+    return page(f"{title} — przydział brygad WTP", body)
+
+
+CHANGES_JS = """
+  const q = document.getElementById('q');
+  const items = [...document.querySelectorAll('.changes li')];
+  const modeButtons = [...document.querySelectorAll('.modes button')];
+  let mode = '';  // 'bus' or 'tram'; '' (no switch: one kind of line only) shows all
+  const inMode = e => !mode || e.dataset.m === mode;
+  // An item in the per-operator tab also matches on its block's heading.
+  const text = c => ((c.closest('.cg')?.querySelector('h3').textContent || '') + ' ' + c.textContent).toLowerCase();
+  const filter = () => {
+    const t = q.value.trim().toLowerCase();
+    for (const c of items) c.hidden = !inMode(c) || (t && !text(c).includes(t));
+    // In the per-operator tab, drop the lists and blocks the filters have emptied.
+    for (const b of document.querySelectorAll('.cl, .cg')) b.hidden = !b.querySelector('li:not([hidden])');
+  };
+  const tabs = [...document.querySelectorAll('.tabs [role=tab]')];
+  const showTab = tab => {
+    for (const o of tabs) {
+      o.setAttribute('aria-selected', o === tab);
+      o.tabIndex = o === tab ? 0 : -1;
+      document.getElementById(o.getAttribute('aria-controls')).hidden = o !== tab;
+    }
+  };
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => showTab(tab));
+    tab.addEventListener('keydown', e => {
+      const step = {ArrowRight: 1, ArrowLeft: -1}[e.key];
+      if (!step) return;
+      const next = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length];
+      showTab(next);
+      next.focus();
+    });
+  }
+  const setMode = m => {
+    mode = m;
+    for (const b of modeButtons) b.setAttribute('aria-pressed', b.dataset.m === mode);
+    filter();
+  };
+  for (const b of modeButtons) b.addEventListener('click', () => {
+    setMode(b.dataset.m);
+    try { localStorage.setItem('tryb', mode); } catch (e) {}
+  });
+  // The mode picked last time here or on the main page, buses by default.
+  let saved = null;
+  try { saved = localStorage.getItem('tryb'); } catch (e) {}
+  if (modeButtons.length) setMode(modeButtons.some(b => b.dataset.m === saved) ? saved : 'bus');
+  q.addEventListener('input', filter);
+"""
+
+
+def write_site(payload, dated):
+    """The whole site into public/: index.html, brygady.json, zmiany.html, zmiany/<date>.html."""
+    shutil.rmtree(SITE / "zmiany", ignore_errors=True)
+    (SITE / "zmiany").mkdir(parents=True)
+    (SITE / "index.html").write_text(build_html(payload, dated), encoding="utf-8")
+    shutil.copyfile(DATA, SITE / DATA.name)
+    (SITE / "zmiany.html").write_text(build_changes_index(dated), encoding="utf-8")
+    for entry in dated:
+        (SITE / "zmiany" / f"{entry['date']}.html").write_text(build_changes_page(entry), encoding="utf-8")
+    print(f"wrote {SITE}/: main page, {len(dated)} change dates", file=sys.stderr)
 
 
 def runs(days):
@@ -684,7 +955,7 @@ def run_label(first, last, members):
     return label
 
 
-def build_html(payload):
+def build_html(payload, dated):
     lines = payload["lines"]
     days = payload["days"]
     full_name = payload["depots"]
@@ -795,81 +1066,7 @@ def build_html(payload):
     modes += (f'<a href="{SONG_URL}" target="_blank" rel="noopener" '
               f'title="T.Love — Autobusy i tramwaje">autobusy i tramwaje ♪</a>')
 
-    return f"""<!DOCTYPE html>
-<html lang="pl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Przydział brygad — zakłady i przewoźnicy WTP</title>
-<link rel="stylesheet" href="https://436.pl/_/436.css">
-<style>
-  :root {{ font-family: -apple-system, system-ui, sans-serif; }}
-  body {{ margin: 24px; color: #1b1b1b; }}
-  .h436 {{ margin-bottom: 14px; }}
-  h1 {{ font-size: 20px; margin: 0 0 4px; }}
-  .sub {{ color: #666; font-size: 13px; margin-bottom: 3px; }}
-  .sub a {{ color: #06c; }}
-  .tools {{ margin: 14px 0 0; }}
-  #q {{ font: inherit; font-size: 13px; padding: 5px 9px; width: 220px;
-    border: 1px solid #ccc; border-radius: 5px; }}
-  .cards {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
-    gap: 10px; margin-top: 12px; font-size: 13px; }}
-  .card {{ border: 1px solid #e2e2e2; border-radius: 8px; padding: 7px 10px 8px;
-    background: #fff; }}
-  .card h2 {{ margin: 0 0 4px; font-size: 16px; font-variant-numeric: tabular-nums; }}
-  .card h2 a {{ color: inherit; text-decoration: none; }}
-  .card[data-m="tram"] h2 a {{ color: #b60000; }}
-  .card h2 a:hover, .card[data-m="tram"] h2 a:hover {{ color: #06c; text-decoration: underline; }}
-  .card h2 a:focus-visible {{ outline: 2px solid #06c; outline-offset: 2px; border-radius: 2px; }}
-  .days, .modes {{ display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }}
-  .days button, .modes button, .modes a {{ font: inherit; font-size: 13px; padding: 4px 10px; cursor: pointer;
-    border: 1px solid #ccc; border-radius: 5px; background: #fff; color: inherit; }}
-  .days button:hover, .modes button:hover, .modes a:hover {{ border-color: #06c; }}
-  .modes a {{ text-decoration: none; }}
-  .days button[aria-pressed="true"], .modes button[aria-pressed="true"] {{ background: #06c; border-color: #06c; color: #fff; }}
-  .days button.today::after {{ content: "dziś"; margin-left: 6px; font-size: 10px;
-    font-weight: 600; text-transform: uppercase; opacity: .7; }}
-  .hol {{ font-size: 11px; opacity: .75; }}
-  .v {{ padding: 2px 0; }}
-  .dt {{ color: #999; font-size: 11px; font-weight: 600; cursor: help; white-space: nowrap; }}
-  .none {{ color: #bbb; line-height: 19px; }}
-  [hidden] {{ display: none !important; }}
-  .g {{ display: flex; align-items: baseline; margin: 1px 0; line-height: 1.5; }}
-  .d {{ flex: none; display: inline-block; min-width: 3.4em; margin-right: 6px; padding: 0 6px;
-    border-radius: 4px; font-size: 11px; font-weight: 600; text-align: center;
-    border: 1px solid rgba(0,0,0,0.10); }}
-  .vt {{ display: inline-block; padding: 0 3px; border: 1px solid #ccc; border-radius: 3px;
-    color: #777; font-size: 10px; font-weight: 600; line-height: 1.3; cursor: help; }}
-  .card h2 .vt {{ margin-left: 6px; vertical-align: 2px; }}
-  .legend {{ margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; }}
-  .leg {{ display: inline-flex; align-items: center; gap: 5px; font: inherit; color: inherit;
-    padding: 2px 6px; margin: -2px -6px; border: 1px solid transparent; border-radius: 5px;
-    background: none; cursor: pointer; }}
-  .leg:hover {{ border-color: #ccc; }}
-  .leg[aria-pressed="true"] {{ border-color: #06c; background: #eef4ff; }}
-  .legend.on .leg[aria-pressed="false"] {{ opacity: .45; }}
-  .sw {{ width: 13px; height: 13px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.12);
-    display: inline-block; }}
-  .cnt {{ color: #999; }}
-  .sec {{ font-size: 16px; margin: 22px 0 4px; }}
-  .changes {{ margin: 8px 0 0; padding-left: 20px; font-size: 13px; line-height: 1.9; }}
-  .changes .d {{ min-width: 0; margin: 0; }}
-  .changes .dt {{ line-height: inherit; }}
-  .was {{ color: #999; }}
-  .tabs {{ display: flex; gap: 6px; margin: 10px 0 0; }}
-  .tabs button {{ font: inherit; font-size: 13px; padding: 4px 10px; cursor: pointer;
-    border: 1px solid #ccc; border-radius: 5px; background: #fff; color: inherit; }}
-  .tabs button:hover {{ border-color: #06c; }}
-  .tabs button[aria-selected="true"] {{ background: #06c; border-color: #06c; color: #fff; }}
-  .cg h3 {{ font-size: 14px; margin: 16px 0 2px; display: flex; align-items: center; gap: 6px; }}
-  .cg h3 .cnt {{ margin-left: 2px; font-weight: 400; font-size: 12px; }}
-  .cl h4 {{ font-size: 12px; font-weight: 600; color: #666; margin: 6px 0 0; }}
-  .cl .changes {{ margin-top: 0; }}
-  .foot {{ margin-top: 14px; color: #777; font-size: 12px; line-height: 1.6; }}
-  .foot a {{ color: #06c; }}
-</style></head>
-<body>
-  <header class="h436"><a href="https://436.pl/"><img src="https://436.pl/436.png" alt="436"
-    width="480" height="289">.pl/</a><span>przydzial-brygad/</span></header>
-  <h1>Przydział brygad — zakłady i przewoźnicy WTP</h1>
+    body = f"""  <h1>Przydział brygad — zakłady i przewoźnicy WTP</h1>
   <div class="sub">{line_count} · rozkłady na dni {span} · bez linii L</div>
   <div class="sub">źródło: <a href="https://github.com/mccartney/WarsawGTFS">mccartney/WarsawGTFS</a> ·
     feed {html.escape(payload["feedVersion"] or "?")} · zaktualizowano {payload["generated"]}</div>
@@ -884,7 +1081,7 @@ def build_html(payload):
   <nav class="days" aria-label="Dzień">{''.join(selector)}</nav>
   <div class="tools"><input id="q" type="search" placeholder="filtruj: numer linii lub zakład"></div>
   <div class="cards">{''.join(cards)}</div>
-  {build_changes(payload)}
+  {changes_link(dated, payload["generated"])}
   <div class="foot">
     Zakład bierzemy wprost z pola <code>depot_id</code>, które feed GTFS dokłada do
     <code>trips.txt</code> — obejmuje ono zajezdnie MZA, przewoźników kontraktowych
@@ -901,7 +1098,6 @@ def build_html(payload):
 <script>
   const q = document.getElementById('q');
   const cards = [...document.querySelectorAll('.card')];
-  const changes = [...document.querySelectorAll('.changes li')];
   const buttons = [...document.querySelectorAll('.days button')];
   const legend = [...document.querySelectorAll('.leg')];
   const legendBox = document.querySelector('.legend');
@@ -927,30 +1123,7 @@ def build_html(payload):
       c.hidden = (op && !shown.some(e => e.classList.contains('g'))) || (t &&
         ![c.querySelector('h2'), ...shown].some(e => e.textContent.toLowerCase().includes(t)));
     }}
-    // An item in the per-operator tab also matches on its block's heading.
-    const text = c => ((c.closest('.cg')?.querySelector('h3').textContent || '') + ' ' + c.textContent).toLowerCase();
-    for (const c of changes) c.hidden = !inMode(c) || !mine(c) || (t && !text(c).includes(t));
-    // In the per-operator tab, drop the lists and blocks the filters have emptied.
-    for (const b of document.querySelectorAll('.cl, .cg')) b.hidden = !b.querySelector('li:not([hidden])');
   }};
-  const tabs = [...document.querySelectorAll('.tabs [role=tab]')];
-  const showTab = tab => {{
-    for (const o of tabs) {{
-      o.setAttribute('aria-selected', o === tab);
-      o.tabIndex = o === tab ? 0 : -1;
-      document.getElementById(o.getAttribute('aria-controls')).hidden = o !== tab;
-    }}
-  }};
-  for (const tab of tabs) {{
-    tab.addEventListener('click', () => showTab(tab));
-    tab.addEventListener('keydown', e => {{
-      const step = {{ArrowRight: 1, ArrowLeft: -1}}[e.key];
-      if (!step) return;
-      const next = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length];
-      showTab(next);
-      next.focus();
-    }});
-  }}
   const pick = o => {{
     op = o;
     for (const l of legend) l.setAttribute('aria-pressed', l.dataset.o === op);
@@ -1008,9 +1181,8 @@ def build_html(payload):
   if (!live.length) buttons.at(-1).hidden = false;
   select(live[0] || buttons.at(-1));
   q.addEventListener('input', filter);
-</script>
-</body></html>
-"""
+</script>"""
+    return page("Przydział brygad — zakłady i przewoźnicy WTP", body)
 
 
 def coverage(payload):
@@ -1064,7 +1236,7 @@ def main():
         "days": days,
         "lines": lines,
         "trams": sorted(trams & lines.keys(), key=line_sort),
-        # Dated depot changes across the editions, for the list under the cards.
+        # Dated depot changes across the editions; zmiany/ keeps them past the feed's horizon.
         "editions": sorted({date.isoformat() for date, _code in editions.values()}),
         "changes": changes,
     }
@@ -1072,6 +1244,7 @@ def main():
     if usable(payload):
         DATA.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"{len(payload['lines'])} lines · depot coverage {coverage(payload):.1%}", file=sys.stderr)
+        store_changes(changes, {date.isoformat(): code for date, code in editions.values()}, payload)
     else:
         got = len(payload.get("lines", {}))
         print(f"WARNING: fresh build unusable ({got} lines, coverage {coverage(payload):.1%}); "
@@ -1079,10 +1252,11 @@ def main():
         payload = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else None
         if not usable(payload):
             raise SystemExit(f"ERROR: no usable data — feed looks broken and {DATA} cannot stand in")
+        # The stale changes are left out of zmiany/: it already has what they would add.
         print(f"using committed data from {payload['generated']}", file=sys.stderr)
 
-    OUT.write_text(build_html(payload), encoding="utf-8")
-    print(f"wrote {OUT}", file=sys.stderr)
+    # Temporarily: only the 2026-12-05 changes are shown; zmiany/ still keeps every date.
+    write_site(payload, [e for e in load_changes() if e["date"] == "2026-12-05"])
 
 
 if __name__ == "__main__":
