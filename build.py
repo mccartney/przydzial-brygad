@@ -1255,8 +1255,7 @@ def main():
         # The stale changes are left out of zmiany/: it already has what they would add.
         print(f"using committed data from {payload['generated']}", file=sys.stderr)
 
-    # Temporarily: only the 2026-12-05 changes are shown; zmiany/ still keeps every date.
-    write_site(payload, [e for e in load_changes() if e["date"] == "2026-12-05"])
+    write_site(payload, load_changes())
 
 
 if __name__ == "__main__":
