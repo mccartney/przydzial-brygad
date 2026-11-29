@@ -38,6 +38,9 @@ jobs:
           git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
               commit -q -m "Zmiany przydziału z feedu $(date -u +%F)"
+          # build.py also rewrites the committed brygady.json; only zmiany/ goes back to
+          # main, and the site is already in public/, so drop the rest before rebasing.
+          git checkout -- .
           git pull -q --rebase origin main
           git push -q origin HEAD:main
       - uses: actions/upload-pages-artifact@v5
