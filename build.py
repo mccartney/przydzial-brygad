@@ -181,8 +181,34 @@ CSS = """\
   .sub { color: #666; font-size: 13px; margin-bottom: 3px; }
   .sub a { color: #06c; }
   .tools { margin: 14px 0 0; }
-  #q { font: inherit; font-size: 13px; padding: 5px 9px; width: 220px;
-    border: 1px solid #ccc; border-radius: 5px; }
+  #q { font: inherit; font-size: 13px; padding: 5px 9px; width: 220px; max-width: 100%;
+    box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px; background: #fff; }
+  .notice { margin: 16px 0 0; padding: 10px 14px 12px; border: 1px solid #f1d58a;
+    border-left: 4px solid #e0a800; border-radius: 8px; background: #fff8e1;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .notice h2 { margin: 0; font-size: 14px; flex-basis: 100%; }
+  .chgs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chg { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 10px;
+    border: 1px solid #e8cf86; border-radius: 5px; background: #fff; color: inherit;
+    font-size: 13px; text-decoration: none; }
+  .chg b { color: #06c; }
+  .chg:hover { border-color: #06c; }
+  .chg .cnt { font-size: 12px; }
+  .notice .all { font-size: 13px; color: #06c; }
+  .panel { margin: 14px 0 0; padding: 4px 14px; border: 1px solid #e3e5e8; border-radius: 8px;
+    background: #f6f7f9; }
+  .row { display: grid; grid-template-columns: 9.5em 1fr; gap: 4px 12px; align-items: baseline;
+    padding: 9px 0; }
+  .row + .row { border-top: 1px solid #e3e5e8; }
+  .lbl { color: #666; font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .04em; }
+  .row .modes, .row .days, .row .legend { margin: 0; }
+  .row .legend + .sub { margin-top: 6px; }
+  .row .sub { margin-bottom: 0; }
+  @media (max-width: 640px) {
+    body { margin: 16px; }
+    .row { grid-template-columns: 1fr; }
+  }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
     gap: 10px; margin-top: 12px; font-size: 13px; }
   .card { border: 1px solid #e2e2e2; border-radius: 8px; padding: 7px 10px 8px;
@@ -235,8 +261,8 @@ CSS = """\
   .cg h3 .cnt { margin-left: 2px; font-weight: 400; font-size: 12px; }
   .cl h4 { font-size: 12px; font-weight: 600; color: #666; margin: 6px 0 0; }
   .cl .changes { margin-top: 0; }
-  .foot { margin-top: 14px; color: #777; font-size: 12px; line-height: 1.6; }
-  .chl { margin-top: 18px; font-size: 14px; }
+  .foot { margin-top: 20px; padding-top: 12px; border-top: 1px solid #e3e5e8; color: #777;
+    font-size: 12px; line-height: 1.6; }
   .dates { list-style: none; padding: 0; margin: 14px 0 0; font-size: 14px; line-height: 2; }
   .dates a { color: #06c; font-weight: 600; }
   .modes button[aria-pressed="true"] .cnt { color: inherit; opacity: .75; }
@@ -742,14 +768,19 @@ def count_note(entry):
     return f"{brigades_count(n_bus + n_tram)} ({'tramwaje' if n_tram else 'autobusy'})"
 
 
-def changes_link(dated, today):
-    """The main page's line under the cards, pointing to the changes page and the dates
-    still ahead."""
+def changes_box(dated, today):
+    """The main page's box above the controls: a link to every change date still ahead,
+    with how many brigades it moves, and to the full list."""
     ahead = sorted((e for e in dated if e["date"] >= today), key=lambda e: e["date"])
-    links = ", ".join(f'<a href="zmiany/{e["date"]}.html">od {short_date(e["date"])}</a> '
-                      f'{day_tag(e["group"])}' for e in ahead)
-    return (f'<div class="sub chl"><a href="zmiany.html">Zmiany przydziału</a>'
-            f'{": " + links if links else ""}</div>')
+    chips = "".join(
+        f'<a class="chg" href="zmiany/{e["date"]}.html">'
+        f'<b>od {WEEKDAY_SHORT[datetime.date.fromisoformat(e["date"]).weekday()]} '
+        f'{short_date(e["date"])}</b> {day_tag(e["group"])}'
+        f'<span class="cnt">{brigades_count(len(e["changes"]))}</span></a>' for e in ahead)
+    listing = (f'<div class="chgs">{chips}</div>' if chips
+               else '<div class="sub">Brak zapowiedzianych zmian.</div>')
+    return (f'<section class="notice" aria-labelledby="zm"><h2 id="zm">Zmiany przydziału</h2>'
+            f'{listing}<a class="all" href="zmiany.html">wszystkie daty →</a></section>')
 
 
 def build_changes_index(dated):
@@ -1072,16 +1103,25 @@ def build_html(payload, dated):
     feed {html.escape(payload["feedVersion"] or "?")} · zaktualizowano {payload["generated"]}</div>
   <div class="sub">Uwagi? Można zgłaszać na <a href="https://wawkom.waw.pl/viewtopic.php?t=11090">forum wawkom</a>
     albo <a href="https://github.com/mccartney/przydzial-brygad/issues">w GitHubie</a>.</div>
-  <nav class="modes" aria-label="Rodzaj linii">{modes}</nav>
-  <div class="legend">{''.join(legend)}</div>
-  <div class="sub">Kliknij zakład lub przewoźnika, by pokazać tylko jego brygady<span data-m="bus">;
-    {' i '.join(html.escape(o) for o in split_ops)} — z podziałem na umowy (numer kodu z feedu)</span>.</div>
-  <div class="sub" data-m="bus">{vehicle_note}</div>
-  <div class="sub" data-m="tram">tramwaje: {tram_note} (typ taboru z feedu)</div>
-  <nav class="days" aria-label="Dzień">{''.join(selector)}</nav>
-  <div class="tools"><input id="q" type="search" placeholder="filtruj: numer linii lub zakład"></div>
+  {changes_box(dated, payload["generated"])}
+  <section class="panel" aria-label="Wybór">
+    <div class="row"><div class="lbl">Linie</div>
+      <nav class="modes" aria-label="Rodzaj linii">{modes}</nav></div>
+    <div class="row"><div class="lbl">Dzień</div>
+      <nav class="days" aria-label="Dzień">{''.join(selector)}</nav></div>
+    <div class="row"><div class="lbl">Zakład / przewoźnik</div><div>
+      <div class="legend">{''.join(legend)}</div>
+      <div class="sub">Kliknij zakład lub przewoźnika, by pokazać tylko jego brygady<span data-m="bus">;
+        {' i '.join(html.escape(o) for o in split_ops)} — z podziałem na umowy (numer kodu z feedu)</span>.</div>
+    </div></div>
+    <div class="row"><div class="lbl">Tabor</div><div>
+      <div class="sub" data-m="bus">{vehicle_note}</div>
+      <div class="sub" data-m="tram">{tram_note} (typ taboru z feedu)</div>
+    </div></div>
+    <div class="row"><div class="lbl"><label for="q">Szukaj</label></div>
+      <div><input id="q" type="search" placeholder="numer linii lub zakład"></div></div>
+  </section>
   <div class="cards">{''.join(cards)}</div>
-  {changes_link(dated, payload["generated"])}
   <div class="foot">
     Zakład bierzemy wprost z pola <code>depot_id</code>, które feed GTFS dokłada do
     <code>trips.txt</code> — obejmuje ono zajezdnie MZA, przewoźników kontraktowych

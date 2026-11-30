@@ -6,7 +6,8 @@ Codziennie budowana strona: karta na linię autobusową lub tramwajową, a w nie
 pogrupowane po obsługującym je zakładzie (`R-1: 1, 5, 8, 10, 13, 14, 017 · R-2: 2, 3, 4, 6, 7, …`).
 Bez linii lokalnych `L-*`, metra i SKM.
 
-Na górze przełącznik **autobusy / tramwaje** (domyślnie autobusy, wybór zapamiętywany
+Na górze ramka ze zmianami przydziału (o nich niżej), a pod nią panel wyboru — wiersze **linie**, **dzień**, **zakład / przewoźnik**, **tabor**, **szukaj** —
+z przełącznikiem **autobusy / tramwaje** (domyślnie autobusy, wybór zapamiętywany
 w przeglądarce; link do zajezdni tramwajowej, np. `#Wola`, sam przełącza na tramwaje). Zajezdnie tramwajowe mają nazwy zamiast numerów
 (`Wola`, `Praga`, `Mokotów`, `Żoliborz`, `Annopol`), bo numeracja R-1…R-5 Tramwajów
 Warszawskich koliduje z numeracją zajezdni MZA. Przy tramwajach typ taboru to wprost
@@ -21,7 +22,8 @@ przycisk, np. `wt–czw 3–5 listopada`; święto w dzień roboczy jest oznaczo
 Zmiany przydziału mają osobną stronę `zmiany.html`: listę dat, od których coś się zmienia,
 najnowsze na górze (`Zmiany od 2026-12-06 DŚ`, `Zmiany od 2026-12-05 DŚ`, …), a każda data
 swoją stronę `zmiany/2026-12-06.html`, np. `116/01: R-1 → R-2` albo `116/M6: likwidacja`.
-Strona główna linkuje do nich w jednej linijce, z datami jeszcze przed nami. Każda edycja
+Strona główna pokazuje je na samej górze, w wyróżnionej ramce nad
+przełącznikami: daty jeszcze przed nami z liczbą zmienianych brygad i link do pełnej listy. Każda edycja
 rozkładu jest porównywana z tym samym dniem tygodnia tydzień wcześniej (żeby brygada
 kursująca np. tylko w czwartki nie „znikała” co tydzień), a zmiana datowana od pierwszego
 dnia, od którego nowy stan obowiązuje bez przerwy. Strona daty ma dwie zakładki: **wg linii**
