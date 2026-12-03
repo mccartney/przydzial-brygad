@@ -753,11 +753,42 @@ def brigades_count(n):
     return f"{n} brygady" if few else f"{n} brygad"
 
 
+def split_renumberings(changes):
+    """Takes out a brigade that goes and one that comes in its place under the same number
+    spelled with or without a leading zero, "09" and "9" (same line, day group and depot):
+    the feed renaming a brigade, not a removal and a new brigade. One that moves to another
+    depot as well stays a removal and a new brigade.
+
+    Returns the remaining changes and {(line, depot): [("09", "9"), ...]}."""
+    def number(brigade):
+        return brigade.lstrip("0") or "0"
+    gone, came = {}, {}
+    for i, c in enumerate(changes):
+        if bool(c["old"]) != bool(c["new"]):
+            side = gone if c["old"] else came
+            side.setdefault((c["line"], c["group"], c["old"] or c["new"], number(c["brigade"])), []).append(i)
+    paired = set()
+    renumbered = {}
+    for key, olds in gone.items():
+        news = list(came.get(key, ()))
+        for i in olds:
+            j = next((j for j in news if changes[j]["brigade"] != changes[i]["brigade"]), None)
+            if j is None:
+                continue
+            news.remove(j)
+            paired.update((i, j))
+            a, b = changes[i], changes[j]
+            renumbered.setdefault((a["line"], a["old"]), []).append((a["brigade"], b["brigade"]))
+    return [c for i, c in enumerate(changes) if i not in paired], renumbered
+
+
 def mode_counts(entry):
-    """(bus brigades, tram brigades) a stored date changes."""
+    """(bus brigades, tram brigades) a stored date changes; a renumbered brigade, "09" → "9",
+    does not count."""
     trams = set(entry["trams"])
-    n_tram = sum(line_mode(c["line"], trams) == "tram" for c in entry["changes"])
-    return len(entry["changes"]) - n_tram, n_tram
+    changes, _renumbered = split_renumberings(entry["changes"])
+    n_tram = sum(line_mode(c["line"], trams) == "tram" for c in changes)
+    return len(changes) - n_tram, n_tram
 
 
 def count_note(entry):
@@ -776,7 +807,7 @@ def changes_box(dated, today):
         f'<a class="chg" href="zmiany/{e["date"]}.html">'
         f'<b>od {WEEKDAY_SHORT[datetime.date.fromisoformat(e["date"]).weekday()]} '
         f'{short_date(e["date"])}</b> {day_tag(e["group"])}'
-        f'<span class="cnt">{brigades_count(len(e["changes"]))}</span></a>' for e in ahead)
+        f'<span class="cnt">{brigades_count(sum(mode_counts(e)))}</span></a>' for e in ahead)
     listing = (f'<div class="chgs">{chips}</div>' if chips
                else '<div class="sub">Brak zapowiedzianych zmian.</div>')
     return (f'<section class="notice" aria-labelledby="zm"><h2 id="zm">Zmiany przydziału</h2>'
@@ -805,12 +836,15 @@ def build_changes_page(entry):
     brigades it hits; brigades shared by several lines get an item of their own,
     '411+502 / 721, 722'. By operator: a block per depot or operator, listing what it takes
     over ('116/01, 03: z R-1') and what it gives up ('… do R-2'), so a change between two
-    of them shows in both blocks."""
+    of them shows in both blocks. A brigade the feed only renumbers, '111/09' going and
+    '111/9' coming in its place at the same depot, goes to a list of its own in both tabs,
+    'zmiany numeru brygady': '111/09 → 9: R-4'."""
     full_name = entry["depots"]
     trams = set(entry["trams"])
+    changes, renumbered = split_renumberings(entry["changes"])
     # Changes come sorted by line, brigade, so each item's brigades come out sorted.
     grouped = {}
-    for c in entry["changes"]:
+    for c in changes:
         grouped.setdefault((c["line"], c["old"], c["new"]), []).append(c["brigade"])
     rows = sorted(grouped.items(), key=lambda kv: (
         line_sort(kv[0][0]), brigade_sort(kv[1][0]) + (kv[1][0],)))
@@ -847,13 +881,33 @@ def build_changes_page(entry):
                 losses[1].append(item([part], line, brigades, f"do {new_badge}" if new else "likwidacja"))
                 losses[3] += len(brigades)
 
+    # A renumbered brigade: one item, '111/09 → 9: R-4'. Its depot keeps it, so it neither
+    # takes it over nor gives it up.
+    renum_title = "zmiany numeru brygady"
+    by_line_renum = []
+    renum_by_op = {}
+    for (line, depot), pairs in sorted(renumbered.items(), key=lambda kv: (
+            line_sort(kv[0][0]), brigade_sort(kv[1][0][1]) + (kv[1][0][1],))):
+        labels = [f"{a} → {b}" for a, b in sorted(pairs, key=lambda p: brigade_sort(p[1]) + (p[1],))]
+        by_line_renum.append(item(None, line, labels, depot_badge(depot, full_name)))
+        for part in depot.split(" / "):
+            renums = renum_by_op.setdefault(part, [[], 0])
+            renums[0].append(item(None, line, labels, depot_badge(part, full_name)))
+            renums[1] += len(pairs)
+    n_renum = sum(len(p) for p in renumbered.values())
+
+    def change_list(title, items, n=None):
+        if not items:
+            return ""
+        heading = f'<h4>{title} <span class="cnt">{n}</span></h4>' if title else ""
+        return f'<div class="cl">{heading}<ul class="changes">{"".join(items)}</ul></div>'
+
     blocks = []
-    for op in sorted(by_op, key=depot_sort):
-        gains, losses, n_in, n_out = by_op[op]
-        lists = "".join(
-            f'<div class="cl"><h4>{title} <span class="cnt">{n}</span></h4>'
-            f'<ul class="changes">{"".join(items)}</ul></div>'
-            for title, items, n in (("przejmuje", gains, n_in), ("oddaje", losses, n_out)) if items)
+    for op in sorted(set(by_op) | set(renum_by_op), key=depot_sort):
+        gains, losses, n_in, n_out = by_op.get(op, ([], [], 0, 0))
+        renums, n_renums = renum_by_op.get(op, ([], 0))
+        lists = (change_list("przejmuje", gains, n_in) + change_list("oddaje", losses, n_out)
+                 + change_list(renum_title, renums, n_renums))
         blocks.append(
             f'<div class="cg"><h3><span class="sw" '
             f'style="background:{DEPOT_COLOR.get(op, DEPOT_COLOR[UNKNOWN])}"></span>'
@@ -881,7 +935,7 @@ def build_changes_page(entry):
     <button type="button" role="tab" id="tab-line" aria-controls="ch-line" aria-selected="true">wg linii</button>
     <button type="button" role="tab" id="tab-op" aria-controls="ch-op" aria-selected="false" tabindex="-1">wg zakładu / przewoźnika</button>
   </div>
-  <div id="ch-line" role="tabpanel" aria-labelledby="tab-line"><ul class="changes">{"".join(by_line)}</ul></div>
+  <div id="ch-line" role="tabpanel" aria-labelledby="tab-line">{change_list("", by_line)}{change_list(renum_title, by_line_renum, n_renum)}</div>
   <div id="ch-op" role="tabpanel" aria-labelledby="tab-op" hidden>{"".join(blocks)}</div>
   <div class="foot">
     Dane: <a href="https://ztm.waw.pl">ZTM Warszawa</a> ·

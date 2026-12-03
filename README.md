@@ -30,6 +30,11 @@ dnia, od którego nowy stan obowiązuje bez przerwy. Strona daty ma dwie zakład
 (jak wyżej) i **wg zakładu / przewoźnika** — blok na każdy zakład lub przewoźnika z tym, co
 przejmuje (`116/01: z R-1`) i co oddaje (`… do R-2`, `likwidacja`); zmiana między dwoma
 zakładami pojawia się w obu blokach.
+Brygada, której feed zmienia tylko zapis numeru z zerem na początku lub bez niego (`09` ↔ `9`,
+ta sama linia, typ dnia i zakład), nie jest pokazywana jako likwidacja i nowa brygada, tylko
+w osobnej liście **zmiany numeru brygady** w obu zakładkach, np. `111/09 → 9: R-4`, i nie
+wlicza się do liczby zmienianych brygad. Gdy zmienia się też zakład, zostaje likwidacją
+i nową brygadą.
 
 Feed sięga tylko ok. tygodnia do przodu i zaczyna się od dnia, w którym go zbudowano, więc
 po kilku dniach traci edycję sprzed tygodnia, z którą porównuje się daną datę. Dlatego każda
