@@ -1,0 +1,329 @@
+{
+  "date": "2026-12-14",
+  "code": "PcS",
+  "group": "powszedni",
+  "found": "2026-12-06",
+  "feedVersion": "2026-12-06 05:23:58",
+  "depots": {
+    "R-2": "R-2 Kleszczowa (dawne R-11)",
+    "R-4": "R-4 Stalowa (dawne R-13)",
+    "R-6": "R-6 Płochocińska (dawne R-14)",
+    "Mobilis": "Mobilis",
+    "Relobus": "Relobus"
+  },
+  "trams": [],
+  "changes": [
+    {
+      "date": "2026-12-14",
+      "line": "105",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "105",
+      "brigade": "2",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "105",
+      "brigade": "3",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "105",
+      "brigade": "4",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "105",
+      "brigade": "5",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "105",
+      "brigade": "6",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "105",
+      "brigade": "07",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "105",
+      "brigade": "08",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "105",
+      "brigade": "09",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "105+719",
+      "brigade": "770",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "184",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "184",
+      "brigade": "2",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "184",
+      "brigade": "3",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "184",
+      "brigade": "5",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "184",
+      "brigade": "6",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "184",
+      "brigade": "7",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "184",
+      "brigade": "8",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "184",
+      "brigade": "9",
+      "group": "powszedni",
+      "old": "R-6",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "184",
+      "brigade": "010",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "184",
+      "brigade": "011",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "184",
+      "brigade": "012",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "184+186",
+      "brigade": "493",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "210",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-4"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "210",
+      "brigade": "3",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-4"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "714+719",
+      "brigade": "764",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "N32",
+      "brigade": "206",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "N32",
+      "brigade": "283",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "N32+N85",
+      "brigade": "205",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "N32+N88",
+      "brigade": "282",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "N35+N38",
+      "brigade": "280",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": null
+    },
+    {
+      "date": "2026-12-14",
+      "line": "N35+N38",
+      "brigade": "284",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "N35+N85",
+      "brigade": "208",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "N38",
+      "brigade": "239",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "N85",
+      "brigade": "239",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": null
+    },
+    {
+      "date": "2026-12-14",
+      "line": "N85",
+      "brigade": "281",
+      "group": "powszedni",
+      "old": null,
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "N85",
+      "brigade": "282",
+      "group": "powszedni",
+      "old": "Mobilis",
+      "new": null
+    },
+    {
+      "date": "2026-12-14",
+      "line": "N85",
+      "brigade": "284",
+      "group": "powszedni",
+      "old": "Mobilis",
+      "new": null
+    },
+    {
+      "date": "2026-12-14",
+      "line": "N88",
+      "brigade": "205",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": null
+    },
+    {
+      "date": "2026-12-14",
+      "line": "N88",
+      "brigade": "280",
+      "group": "powszedni",
+      "old": null,
+      "new": "Relobus"
+    }
+  ]
+}

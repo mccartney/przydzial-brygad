@@ -1,0 +1,117 @@
+{
+  "date": "2026-11-30",
+  "code": "PcS",
+  "group": "powszedni",
+  "found": "2026-12-06",
+  "feedVersion": "2026-12-06 05:23:58",
+  "depots": {
+    "R-3": "R-3 Ostrobramska (dawne R-10)",
+    "R-4": "R-4 Stalowa (dawne R-13)",
+    "Żoliborz": "R-4 Żoliborz (tramwaje)"
+  },
+  "trams": [
+    "23"
+  ],
+  "changes": [
+    {
+      "date": "2026-11-30",
+      "line": "23",
+      "brigade": "D13",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz",
+      "from": "2026-12-04",
+      "until": "2026-12-04"
+    },
+    {
+      "date": "2026-11-30",
+      "line": "135",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": "R-3",
+      "new": "R-4",
+      "until": "2026-12-01"
+    },
+    {
+      "date": "2026-11-30",
+      "line": "135",
+      "brigade": "2",
+      "group": "powszedni",
+      "old": "R-3",
+      "new": "R-4",
+      "until": "2026-12-01"
+    },
+    {
+      "date": "2026-11-30",
+      "line": "135",
+      "brigade": "3",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": "R-3",
+      "until": "2026-12-01"
+    },
+    {
+      "date": "2026-11-30",
+      "line": "135",
+      "brigade": "4",
+      "group": "powszedni",
+      "old": "R-3",
+      "new": "R-4",
+      "until": "2026-12-01"
+    },
+    {
+      "date": "2026-11-30",
+      "line": "135",
+      "brigade": "5",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": "R-3",
+      "until": "2026-12-01"
+    },
+    {
+      "date": "2026-11-30",
+      "line": "135",
+      "brigade": "7",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3",
+      "until": "2026-12-01"
+    },
+    {
+      "date": "2026-11-30",
+      "line": "135",
+      "brigade": "07",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": null,
+      "until": "2026-12-01"
+    },
+    {
+      "date": "2026-11-30",
+      "line": "135",
+      "brigade": "09",
+      "group": "powszedni",
+      "old": "R-3",
+      "new": "R-4",
+      "until": "2026-12-01"
+    },
+    {
+      "date": "2026-11-30",
+      "line": "135",
+      "brigade": "010",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3",
+      "until": "2026-12-01"
+    },
+    {
+      "date": "2026-11-30",
+      "line": "135",
+      "brigade": "011",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3",
+      "until": "2026-12-01"
+    }
+  ]
+}

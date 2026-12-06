@@ -3,7 +3,8 @@
   "code": "SbS",
   "group": "swiateczny",
   "found": "2026-12-05",
-  "feedVersion": "2026-12-05 05:41:01",
+  "updated": "2026-12-06",
+  "feedVersion": "2026-12-06 05:23:58",
   "depots": {
     "R-3": "R-3 Ostrobramska (dawne R-10)",
     "PKS Grodzisk": "PKS Grodzisk Mazowiecki",
@@ -23,8 +24,7 @@
     "23",
     "24",
     "26",
-    "33",
-    "M"
+    "33"
   ],
   "changes": [
     {
@@ -345,30 +345,6 @@
       "brigade": "4",
       "group": "swiateczny",
       "old": "R-3",
-      "new": null
-    },
-    {
-      "date": "2026-12-12",
-      "line": "M",
-      "brigade": "1",
-      "group": "swiateczny",
-      "old": "Mokotów",
-      "new": null
-    },
-    {
-      "date": "2026-12-12",
-      "line": "M",
-      "brigade": "2",
-      "group": "swiateczny",
-      "old": "Mokotów",
-      "new": null
-    },
-    {
-      "date": "2026-12-12",
-      "line": "M",
-      "brigade": "3",
-      "group": "swiateczny",
-      "old": "Mokotów",
       "new": null
     }
   ]

@@ -44,6 +44,21 @@ DATA = Path("brygady.json")
 # One file per change date, committed so that a date stays listed once the feed has moved
 # past it; see store_changes.
 CHANGES_DIR = Path("zmiany")
+# One file per date with who runs each brigade, committed as well: the changes are worked
+# out from these, see store_snapshots.
+SNAPSHOT_DIR = Path("stan")
+# How far back a date's baseline is looked for, in weeks: past holidays on the same weekday
+# (Fridays 25 December and 1 January in a row).
+BASELINE_WEEKS = 5
+# An announcement dated this many days back or less is worked out again by every build, so
+# a change ZTM publishes late still lands under the right date. A brigade running once a
+# week can date a change up to a week back, more around holidays.
+OPEN_DAYS = 14
+# A change undone within this many days is announced as temporary ("zawieszenie do 3.01").
+# Kept within OPEN_DAYS, so that the announcement can still take the end date in.
+TEMPORARY_DAYS = OPEN_DAYS
+# Snapshots kept: the open announcements' dates, their baselines and the window before.
+SNAPSHOT_DAYS = OPEN_DAYS + 7 * BASELINE_WEEKS
 SITE = Path("public")
 
 BUS_ROUTE_TYPE = "3"
@@ -252,6 +267,8 @@ CSS = """\
   .changes .d { min-width: 0; margin: 0; }
   .changes .dt { line-height: inherit; }
   .was { color: #999; }
+  .when { color: #666; font-size: 12px; }
+  .upd { color: #999; font-size: 12px; }
   .tabs { display: flex; gap: 6px; margin: 10px 0 0; }
   .tabs button { font: inherit; font-size: 13px; padding: 4px 10px; cursor: pointer;
     border: 1px solid #ccc; border-radius: 5px; background: #fff; color: inherit; }
@@ -346,64 +363,245 @@ def read_calendar(feed, editions, start):
     return dict(sorted(calendar.items()))
 
 
-def find_changes(slots, editions, shared):
-    """Depot changes between the editions the feed carries, oldest first.
+def snapshot(state, shared):
+    """One date's stored snapshot body: {"lines": {line: {brigade: depot label}}, "shared":
+    [["411/7", "502/7"], ...]}, sorted so that a rebuild with nothing new rewrites nothing.
 
-    Each edition is held against the one for the same weekday a week earlier, not just
-    the previous edition of its day type: PcS covers Monday to Thursday, and a brigade
-    that runs on Thursdays only would otherwise "appear" and "vanish" every week. A
-    difference found that way is then dated back to the first edition since which the
-    new state holds without a break, which is where the change really starts.
+    `state` is {(line, brigade): depot label}; `shared` is {(line, brigade): set of lines}
+    from shared_lines, whose groups come out once each."""
+    lines = {}
+    for (line, brigade), label in state.items():
+        lines.setdefault(line, {})[brigade] = label
+    groups = set()
+    for (line, brigade), with_lines in shared.items():
+        groups.add(tuple(sorted((f"{other}/{brigade}" for other in with_lines
+                                 if (other, brigade) in state),
+                                key=lambda s: line_sort(s.split("/")[0]))))
+    return {
+        "lines": {line: {b: lines[line][b] for b in sorted(lines[line], key=lambda b: brigade_sort(b) + (b,))}
+                  for line in sorted(lines, key=line_sort)},
+        "shared": sorted([list(g) for g in groups if len(g) > 1]),
+    }
 
-    A brigade that one vehicle runs on several lines (the same block_id in trips.txt, see
-    `shared`) changes on all of them at once; that comes out as one change with the lines
-    joined, "411+502", rather than one per line, so it is not counted twice.
 
-    Returns [{"date", "line", "brigade", "group", "old", "new"}], with old/new a depot
-    label or None for a brigade that does not run.
+def store_snapshots(calendar, editions, slots, shared, version, today, prune=True):
+    """Write stan/<date>.json for every date of the feed's calendar: who runs each brigade.
+
+    The changes are worked out from these files, not from the feed, which only reaches
+    about a week ahead and has always lost the day a date is compared with by the time ZTM
+    has finished revising that date. A date's file is rewritten by every build while the
+    date is still ahead (only when something in it changed), so once the date has passed
+    it holds what ZTM had last published for it. Files older than SNAPSHOT_DAYS go; git
+    history keeps them.
     """
     state = {}  # sid -> {(line, brigade): depot label}
     for (sid, line, brigade), depots in slots.items():
         state.setdefault(sid, {})[(line, brigade)] = depot_label(depots)
-    by_date = {(date, code): sid for sid, (date, code) in editions.items()}
-    group_of = {code: key for key, _t, codes in DAY_GROUPS for code in codes}
-
-    changes = {}  # (since, brigade, group, old, new) -> {changed line: lines it shares with}
-    for sid, (date, code) in editions.items():
-        before = by_date.get((date - datetime.timedelta(days=7), code))
-        if before is None:
+    SNAPSHOT_DIR.mkdir(exist_ok=True)
+    written = 0
+    for date, sid in calendar.items():
+        if date < today:
             continue
-        now, then = state.get(sid, {}), state.get(before, {})
-        # Same-type editions in between, newest first, to date the change back through.
-        between = sorted((d for (d, c) in by_date if c == code and before_date(d, date, 7)),
-                         reverse=True)
-        for key in set(now) | set(then):
+        body = {"date": date.isoformat(), "code": editions[sid][1],
+                **snapshot(state.get(sid, {}), shared.get(sid, {}))}
+        path = SNAPSHOT_DIR / f"{date.isoformat()}.json"
+        if path.exists():
+            old = json.loads(path.read_text(encoding="utf-8"))
+            if all(old.get(k) == body[k] for k in ("code", "lines", "shared")):
+                continue
+        body["feedVersion"] = version
+        path.write_text(json.dumps(body, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        written += 1
+    pruned = 0
+    if prune:
+        for path in SNAPSHOT_DIR.glob("*.json"):
+            if datetime.date.fromisoformat(path.stem) < today - datetime.timedelta(days=SNAPSHOT_DAYS):
+                path.unlink()
+                pruned += 1
+    print(f"  {SNAPSHOT_DIR}/: {written} dates written, {pruned} pruned", file=sys.stderr)
+
+
+def load_snapshots():
+    """{date: {"code", "state": {(line, brigade): depot label}, "shared": {(line, brigade):
+    set of lines}}} from stan/."""
+    snaps = {}
+    for path in sorted(SNAPSHOT_DIR.glob("*.json")):
+        body = json.loads(path.read_text(encoding="utf-8"))
+        state = {(line, brigade): label for line, brigades in body["lines"].items()
+                 for brigade, label in brigades.items()}
+        shared = {}
+        for group in body.get("shared", []):
+            pairs = [tuple(s.split("/", 1)) for s in group]
+            for pair in pairs:
+                shared[pair] = {line for line, _brigade in pairs}
+        snaps[datetime.date.fromisoformat(body["date"])] = {
+            "code": body["code"], "state": state, "shared": shared}
+    return snaps
+
+
+GROUP_OF = {code: key for key, _t, codes in DAY_GROUPS for code in codes}
+
+
+def baselines(snaps):
+    """{date: the earlier date it is compared with}, for every date that has one.
+
+    The same weekday on the same timetable, going back a week at a time: a week earlier
+    normally, further when that day was a holiday (Thursday 31 December against 17
+    December, since 24 December ran the Sunday timetable). A brigade that runs on Thursdays
+    only must not "appear" and "vanish" every week, hence the same weekday and not just
+    the previous day of the type. A holiday on a weekday (the Sunday timetable on a
+    Thursday) has no such day; it is held against the latest day on its timetable.
+    """
+    out = {}
+    dates = sorted(snaps)
+    for date in dates:
+        code = snaps[date]["code"]
+        for k in range(1, BASELINE_WEEKS + 1):
+            d = date - datetime.timedelta(days=7 * k)
+            if d in snaps and snaps[d]["code"] == code:
+                out[date] = d
+                break
+        else:
+            if code != USUAL_CODE[date.weekday()]:
+                earlier = [d for d in dates if d < date and snaps[d]["code"] == code
+                           and (date - d).days <= 7 * BASELINE_WEEKS]
+                if earlier:
+                    out[date] = earlier[-1]
+    return out
+
+
+UNSEEN = object()  # the brigade does not run that day, so the day says nothing about it
+
+
+def find_changes(snaps):
+    """Depot changes across the stored snapshots, each listed once under the date it is
+    announced from.
+
+    Every date is held against its baseline (see baselines). A difference found there is
+    dated back through the days of the same group in between (DP: Monday to Friday, DŚ:
+    Saturday, Sunday and holidays), not just those on the same ZTM timetable, so that a
+    change ZTM makes from Monday is not found again on Friday, nor Saturday's again on
+    Sunday. That gives each change a window: it took effect after `lo`, the last day the
+    brigade was seen as before, and by `hi`, the first day it was seen changed. A brigade
+    that runs every day has a one-day window; one that runs on Fridays only has a week.
+
+    Announcements then go on as few dates as possible: in order of `hi`, a change whose
+    window holds no announcement yet starts one on its `hi`, and every change is listed
+    under the earliest announcement in its window, with its own first day ("from") when
+    that is later. A change undone within TEMPORARY_DAYS (back to the same depot, or
+    the brigade running again) is listed once with the last day it was seen changed ("until") and its return
+    is left out.
+
+    A brigade that one vehicle runs on several lines (the same block_id in trips.txt)
+    changes on all of them at once; that comes out as one change with the lines joined,
+    "411+502", rather than one per line, so it is not counted twice.
+
+    Returns [{"date", "line", "brigade", "group", "old", "new"[, "from"][, "until"]}],
+    dates ISO, old/new a depot label or None for a brigade that does not run.
+    """
+    dates = sorted(snaps)
+    base = baselines(snaps)
+
+    def state(d):
+        return snaps[d]["state"]
+
+    def kind(d):
+        return snaps[d]["code"], d.weekday()
+
+    # The brigades seen on each weekday and timetable anywhere in the snapshots.
+    runs_on = {}
+    for d in dates:
+        runs_on.setdefault(kind(d), set()).update(state(d))
+
+    def observed(d, key):
+        """The brigade's depot on d, None if it does not run then although it does run on
+        that weekday and timetable (it is gone, or not there yet), UNSEEN if d is simply
+        not one of its days."""
+        if key in state(d):
+            return state(d)[key]
+        return None if key in runs_on[kind(d)] else UNSEEN
+
+    found = set()  # (group, key, old, new, lo, hi)
+    for i, n in enumerate(dates):
+        b = base.get(n)
+        if b is None:
+            continue
+        group = GROUP_OF[snaps[n]["code"]]
+        between = [d for d in dates[:i] if d > b and GROUP_OF[snaps[d]["code"]] == group]
+        now, then = state(n), state(b)
+        for key in now.keys() | then.keys():
             new, old = now.get(key), then.get(key)
             if new == old:
                 continue
-            since = date
-            for d in between:
-                if state.get(by_date[(d, code)], {}).get(key) != new:
-                    break
-                since = d
-            line, brigade = key
-            # The lines it shares the vehicle with, in the edition where it runs.
-            partners = shared.get(sid if new else before, {}).get(key, {line})
-            changes.setdefault((since, brigade, group_of[code], old, new), {}).setdefault(
-                line, set()).update(partners)
+            lo, hi = b, n
+            for d in reversed(between):
+                v = observed(d, key)
+                if v is UNSEEN:
+                    continue
+                if v == new:
+                    db = base.get(d)
+                    # On another timetable (Saturday for a Sunday change), the same depot
+                    # can be a standing difference between the two (Saturday's depot always
+                    # differing from Sunday's) rather than the change; it dates nothing.
+                    if (snaps[d]["code"] == snaps[n]["code"] or db is None
+                            or state(db).get(key) != new):
+                        hi = d
+                    continue
+                lo = d
+                break
+            found.add((group, key, old, new, lo, hi))
+
+    # Temporary changes: the same brigade going back within TEMPORARY_DAYS.
+    by_key = {}
+    for f in found:
+        by_key.setdefault((f[0], f[1]), []).append(f)
+    until, returns = {}, set()
+    for items in by_key.values():
+        items.sort(key=lambda f: (f[5], f[4]))
+        for j, f in enumerate(items):
+            if f in returns:
+                continue
+            back = next((g for g in items[j + 1:] if g not in returns and g[2] == f[3]
+                         and g[3] == f[2] and g[5] > f[5]), None)
+            if back and (back[5] - f[5]).days <= TEMPORARY_DAYS:
+                # The last day it was seen changed, the return's `lo`.
+                until[f] = back[4]
+                returns.add(back)
+    kept = sorted((f for f in found if f not in returns), key=lambda f: (f[5], f[4]))
+
+    # Announcement dates, then each change under the earliest one in its window.
+    anchors = {}  # group -> [dates]
+    for group, _key, _old, _new, lo, hi in kept:
+        mine = anchors.setdefault(group, [])
+        if not any(lo < a <= hi for a in mine):
+            mine.append(hi)
+
+    changes = {}  # (date, brigade, group, old, new, from, until) -> {line: lines shared with}
+    for f in kept:
+        group, (line, brigade), old, new, lo, hi = f
+        date = min(a for a in anchors[group] if lo < a <= hi)
+        # The lines it shares the vehicle with, on a day it runs.
+        partners = snaps[hi if new else lo]["shared"].get((line, brigade), {line})
+        changes.setdefault((date, brigade, group, old, new, hi if hi != date else None, until.get(f)),
+                           {}).setdefault(line, set()).update(partners)
 
     out = []
-    for (since, brigade, group, old, new), lines in changes.items():
+    for (date, brigade, group, old, new, since, end), lines in changes.items():
         # Lines that changed alike and share the brigade's vehicle make one change.
         merged = Merge()
         for line, partners in lines.items():
             for other in partners & lines.keys():
                 merged.union(line, other)
         for joined in merged.groups(lines):
-            out.append({"date": since.isoformat(), "line": "+".join(sorted(joined, key=line_sort)),
-                        "brigade": brigade, "group": group, "old": old, "new": new})
+            c = {"date": date.isoformat(), "line": "+".join(sorted(joined, key=line_sort)),
+                 "brigade": brigade, "group": group, "old": old, "new": new}
+            if since:
+                c["from"] = since.isoformat()
+            if end:
+                c["until"] = end.isoformat()
+            out.append(c)
     out.sort(key=lambda c: (c["date"], line_sort(c["line"]), brigade_sort(c["brigade"]) + (c["brigade"],),
-                            c["group"], c["old"] or "", c["new"] or ""))
+                            c["group"], c["old"] or "", c["new"] or "", c.get("from", ""), c.get("until", "")))
     return out
 
 
@@ -448,11 +646,6 @@ def shared_lines(blocks):
                 for pair in group:
                     out.setdefault(sid, {})[pair] = lines
     return out
-
-
-def before_date(d, date, days):
-    """d falls in the window of `days` days that ends just before `date`, exclusive."""
-    return date - datetime.timedelta(days=days) < d < date
 
 
 def read_trips(feed, services):
@@ -659,6 +852,25 @@ def short_date(iso):
     return f"{d.day}.{d.month:02d}"
 
 
+def day_short(iso):
+    """'2026-12-11' -> 'pt 11.12'."""
+    return f"{WEEKDAY_SHORT[datetime.date.fromisoformat(iso).weekday()]} {short_date(iso)}"
+
+
+def days_span(since, until):
+    """The days of a change listed under an earlier date or undone soon: 'od pt 11.12',
+    'do wt 1.12', 'od czw 10.12 do pt 11.12', 'tylko pt 4.12'; '' for neither."""
+    if since and since == until:
+        return f"tylko {day_short(since)}"
+    return " ".join(([f"od {day_short(since)}"] if since else []) + ([f"do {day_short(until)}"] if until else []))
+
+
+def updated_note(entry):
+    """' · zaktualizowano 6.12' for an announcement whose changes have changed since it
+    was first published, else ''."""
+    return f" · zaktualizowano {short_date(entry['updated'])}" if entry.get("updated") else ""
+
+
 def page(title, body):
     """A whole page: the shared head and 436.pl header around `body`."""
     return f"""<!DOCTYPE html>
@@ -676,53 +888,57 @@ def page(title, body):
 """
 
 
-def store_changes(changes, edition_codes, payload):
-    """Write each change date's changes to zmiany/<date>.json, over what an earlier build found.
+def store_changes(changes, snaps, payload, today):
+    """Write each announcement's changes to zmiany/<date>.json, over what an earlier build found.
 
     The files are kept across builds (CI commits them), so a date stays listed after the
-    feed has moved past it. `edition_codes` is {date: day-type code} of the feed's editions.
-
-    The changes dated D come mostly from D's edition held against the one a week before.
-    The feed starts at its own build day, so that older edition leaves it about a week
-    before D; from then on a build only sees what later editions date back to D, a subset
-    or nothing. A date's file is therefore (over)written only while the week-earlier
-    edition is still in the feed, or the first time the date turns up at all. While it is,
-    a date that comes out with no changes any more loses its file: ZTM has taken them back.
+    feed has moved past it. An announcement dated OPEN_DAYS back or later is still open:
+    every build writes it anew from the snapshots, and drops its file when nothing is left
+    under the date (ZTM has taken the changes back, or they now go under an earlier date).
+    An open announcement keeps the day it was first published ("found"); when its changes
+    differ from what the file had, it gets "updated", which the page shows. Older ones are
+    left as they are.
     """
-    have = set(edition_codes.items())
+    cutoff = (today - datetime.timedelta(days=OPEN_DAYS)).isoformat()
     trams = set(payload["trams"])
     by_date = {}
     for c in changes:
         by_date.setdefault(c["date"], []).append(c)
     CHANGES_DIR.mkdir(exist_ok=True)
-    for date, code in sorted(edition_codes.items()):
-        path = CHANGES_DIR / f"{date}.json"
-        before = (datetime.date.fromisoformat(date) - datetime.timedelta(days=7)).isoformat()
-        compared = (before, code) in have
-        found = by_date.get(date)
-        if found and (compared or not path.exists()):
-            labels = {part for c in found for side in (c["old"], c["new"]) if side
-                      for part in side.split(" / ")}
-            entry = {
-                "date": date,
-                "code": code,
-                "group": found[0]["group"],
-                "found": payload["generated"],
-                "feedVersion": payload["feedVersion"],
-                "depots": {label: payload["depots"].get(label, label)
-                           for label in sorted(labels, key=depot_sort)},
-                "trams": sorted({line for c in found for line in c["line"].split("+") if line in trams},
-                                key=line_sort),
-                "changes": found,
-            }
-            path.write_text(json.dumps(entry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            print(f"  {path}: {len(found)} changes", file=sys.stderr)
-        elif found:
-            print(f"  {path}: kept; {len(found)} changes found, but {before} has left the feed",
-                  file=sys.stderr)
-        elif compared and path.exists():
+    for path in sorted(CHANGES_DIR.glob("*.json")):
+        if path.stem >= cutoff and path.stem not in by_date:
             path.unlink()
-            print(f"  {path}: removed, no changes any more", file=sys.stderr)
+            print(f"  {path}: removed, no changes under this date any more", file=sys.stderr)
+    for date, found in sorted(by_date.items()):
+        if date < cutoff:
+            continue
+        path = CHANGES_DIR / f"{date}.json"
+        old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+        labels = {part for c in found for side in (c["old"], c["new"]) if side
+                  for part in side.split(" / ")}
+        changed = not old or old["changes"] != found
+        entry = {
+            "date": date,
+            "code": snaps[datetime.date.fromisoformat(date)]["code"],
+            "group": found[0]["group"],
+            "found": old["found"] if old else payload["generated"],
+        }
+        updated = payload["generated"] if old and changed else (old or {}).get("updated")
+        if updated:
+            entry["updated"] = updated
+        entry.update({
+            # The feed the changes as listed come from.
+            "feedVersion": payload["feedVersion"] if changed else old["feedVersion"],
+            "depots": {label: payload["depots"].get(label, label)
+                       for label in sorted(labels, key=depot_sort)},
+            "trams": sorted({line for c in found for line in c["line"].split("+") if line in trams},
+                            key=line_sort),
+            "changes": found,
+        })
+        if old != entry:
+            path.write_text(json.dumps(entry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"  {path}: {len(found)} changes ({'new' if not old else 'updated' if changed else 'rewritten'})",
+                  file=sys.stderr)
 
 
 def load_changes():
@@ -759,14 +975,15 @@ def split_renumberings(changes):
     the feed renaming a brigade, not a removal and a new brigade. One that moves to another
     depot as well stays a removal and a new brigade.
 
-    Returns the remaining changes and {(line, depot): [("09", "9"), ...]}."""
+    Returns the remaining changes and {(line, depot, from, until): [("09", "9"), ...]}."""
     def number(brigade):
         return brigade.lstrip("0") or "0"
     gone, came = {}, {}
     for i, c in enumerate(changes):
         if bool(c["old"]) != bool(c["new"]):
             side = gone if c["old"] else came
-            side.setdefault((c["line"], c["group"], c["old"] or c["new"], number(c["brigade"])), []).append(i)
+            side.setdefault((c["line"], c["group"], c["old"] or c["new"], number(c["brigade"]),
+                             c.get("from"), c.get("until")), []).append(i)
     paired = set()
     renumbered = {}
     for key, olds in gone.items():
@@ -778,7 +995,8 @@ def split_renumberings(changes):
             news.remove(j)
             paired.update((i, j))
             a, b = changes[i], changes[j]
-            renumbered.setdefault((a["line"], a["old"]), []).append((a["brigade"], b["brigade"]))
+            renumbered.setdefault((a["line"], a["old"], a.get("from"), a.get("until")), []).append(
+                (a["brigade"], b["brigade"]))
     return [c for i, c in enumerate(changes) if i not in paired], renumbered
 
 
@@ -807,7 +1025,9 @@ def changes_box(dated, today):
         f'<a class="chg" href="zmiany/{e["date"]}.html">'
         f'<b>od {WEEKDAY_SHORT[datetime.date.fromisoformat(e["date"]).weekday()]} '
         f'{short_date(e["date"])}</b> {day_tag(e["group"])}'
-        f'<span class="cnt">{brigades_count(sum(mode_counts(e)))}</span></a>' for e in ahead)
+        f'<span class="cnt">{brigades_count(sum(mode_counts(e)))}</span>'
+        f'{f"""<span class="upd">zaktualizowano {short_date(e["updated"])}</span>""" if e.get("updated") else ""}'
+        f'</a>' for e in ahead)
     listing = (f'<div class="chgs">{chips}</div>' if chips
                else '<div class="sub">Brak zapowiedzianych zmian.</div>')
     return (f'<section class="notice" aria-labelledby="zm"><h2 id="zm">Zmiany przydziału</h2>'
@@ -819,12 +1039,14 @@ def build_changes_index(dated):
     items = []
     for e in dated:
         items.append(
-            f'<li><a href="zmiany/{e["date"]}.html">Zmiany od {e["date"]}</a> {day_tag(e["group"])}</li>')
+            f'<li><a href="zmiany/{e["date"]}.html">Zmiany od {e["date"]}</a> {day_tag(e["group"])}'
+            f'<span class="upd">{updated_note(e)}</span></li>')
     listing = f'<ul class="dates">{"".join(items)}</ul>' if items else '<div class="sub">Brak zmian.</div>'
     body = f"""  <h1>Zmiany przydziału brygad</h1>
   <div class="sub"><a href="./">← przydział brygad</a></div>
   <div class="sub">Daty, od których zmienia się zakład lub przewoźnik obsługujący brygady.
-    Każdą edycję rozkładu porównujemy z tym samym dniem tygodnia tydzień wcześniej.</div>
+    Każdy dzień porównujemy z tym samym dniem tygodnia na tym samym rozkładzie tydzień
+    (albo kilka tygodni, gdy wypadło święto) wcześniej.</div>
   {listing}"""
     return page("Zmiany przydziału brygad WTP", body)
 
@@ -845,7 +1067,7 @@ def build_changes_page(entry):
     # Changes come sorted by line, brigade, so each item's brigades come out sorted.
     grouped = {}
     for c in changes:
-        grouped.setdefault((c["line"], c["old"], c["new"]), []).append(c["brigade"])
+        grouped.setdefault((c["line"], c["old"], c["new"], c.get("from"), c.get("until")), []).append(c["brigade"])
     rows = sorted(grouped.items(), key=lambda kv: (
         line_sort(kv[0][0]), brigade_sort(kv[1][0]) + (kv[1][0],)))
 
@@ -857,15 +1079,19 @@ def build_changes_page(entry):
     by_line = []
     # operator -> ([items it takes over], [items it gives up], brigades in, brigades out)
     by_op = {}
-    for (line, old, new), brigades in rows:
+    for (line, old, new, since, until), brigades in rows:
         old_badge = old and depot_badge(old, full_name)
         new_badge = new and depot_badge(new, full_name)
+        # A change starting later than the announcement's date, or temporary.
+        span = days_span(since, until)
+        when = f' <span class="when">({span})</span>' if span else ""
+        gone = f'{"zawieszenie" if until else "likwidacja"}{" " + span if span else ""}'
         if old and new:
-            what = f"{old_badge} → {new_badge}"
+            what = f"{old_badge} → {new_badge}{when}"
         elif new:
-            what = f"nowa brygada {new_badge}"
+            what = f"nowa brygada {new_badge}{when}"
         else:
-            what = f"likwidacja <span class=\"was\">(było {old_badge})</span>"
+            what = f"{gone} <span class=\"was\">(było {old_badge})</span>"
         old_parts = old.split(" / ") if old else []
         new_parts = new.split(" / ") if new else []
         by_line.append(item(old_parts + new_parts, line, brigades, what))
@@ -873,12 +1099,12 @@ def build_changes_page(entry):
         for part in new_parts:
             if part not in old_parts:
                 gains = by_op.setdefault(part, [[], [], 0, 0])
-                gains[0].append(item([part], line, brigades, f"z {old_badge}" if old else "nowa brygada"))
+                gains[0].append(item([part], line, brigades, (f"z {old_badge}" if old else "nowa brygada") + when))
                 gains[2] += len(brigades)
         for part in old_parts:
             if part not in new_parts:
                 losses = by_op.setdefault(part, [[], [], 0, 0])
-                losses[1].append(item([part], line, brigades, f"do {new_badge}" if new else "likwidacja"))
+                losses[1].append(item([part], line, brigades, f"do {new_badge}{when}" if new else gone))
                 losses[3] += len(brigades)
 
     # A renumbered brigade: one item, '111/09 → 9: R-4'. Its depot keeps it, so it neither
@@ -886,13 +1112,15 @@ def build_changes_page(entry):
     renum_title = "zmiany numeru brygady"
     by_line_renum = []
     renum_by_op = {}
-    for (line, depot), pairs in sorted(renumbered.items(), key=lambda kv: (
+    for (line, depot, since, until), pairs in sorted(renumbered.items(), key=lambda kv: (
             line_sort(kv[0][0]), brigade_sort(kv[1][0][1]) + (kv[1][0][1],))):
         labels = [f"{a} → {b}" for a, b in sorted(pairs, key=lambda p: brigade_sort(p[1]) + (p[1],))]
-        by_line_renum.append(item(None, line, labels, depot_badge(depot, full_name)))
+        span = days_span(since, until)
+        when = f' <span class="when">({span})</span>' if span else ""
+        by_line_renum.append(item(None, line, labels, depot_badge(depot, full_name) + when))
         for part in depot.split(" / "):
             renums = renum_by_op.setdefault(part, [[], 0])
-            renums[0].append(item(None, line, labels, depot_badge(part, full_name)))
+            renums[0].append(item(None, line, labels, depot_badge(part, full_name) + when))
             renums[1] += len(pairs)
     n_renum = sum(len(p) for p in renumbered.values())
 
@@ -925,9 +1153,11 @@ def build_changes_page(entry):
     body = f"""  <h1>Zmiany od {entry["date"]} {day_tag(entry["group"])}</h1>
   <div class="sub"><a href="../">← przydział brygad</a> · <a href="../zmiany.html">wszystkie zmiany</a></div>
   <div class="sub">{long_date(entry["date"], entry["code"])} · {count_note(entry)}</div>
-  <div class="sub">Wykryte {entry["found"]} w feedzie {html.escape(entry["feedVersion"] or "?")}.
-    Każdą edycję rozkładu porównujemy z tym samym dniem tygodnia tydzień wcześniej, a zmianę
-    datujemy od pierwszego dnia, od którego nowy stan obowiązuje bez przerwy.
+  <div class="sub">Ogłoszone {entry["found"]}{updated_note(entry)} · feed {html.escape(entry["feedVersion"] or "?")}.
+    Każdy dzień porównujemy z tym samym dniem tygodnia na tym samym rozkładzie tydzień wcześniej
+    (albo kilka tygodni, gdy wypadło święto). Zmianę datujemy od pierwszego dnia, od którego
+    obowiązuje; brygada kursująca tylko w niektóre dni trafia do najbliższych zmian z dopiskiem
+    „od …”, a zmiana odwołana w ciągu dwóch tygodni ma dopisek „do …”.
     Liczby przy zakładach to brygady.</div>
   {modes}
   <div class="tools"><input id="q" type="search" placeholder="filtruj: numer linii lub zakład"></div>
@@ -1317,8 +1547,7 @@ def main():
     for day in days:
         print(f"  {day['date']} {calendar[datetime.date.fromisoformat(day['date'])]} "
               f"plan {day['plan']}", file=sys.stderr)
-    changes = find_changes(slots, editions, shared_lines(blocks))
-    print(f"{len(slots)} (edition, line, brigade) slots · {len(changes)} changes", file=sys.stderr)
+    print(f"{len(slots)} (edition, line, brigade) slots", file=sys.stderr)
     for depot, n in sorted(unmapped.items(), key=lambda kv: -kv[1]):
         print(f"  WARNING: depot_id {depot!r} not in DEPOTS ({n} trips)", file=sys.stderr)
 
@@ -1330,15 +1559,17 @@ def main():
         "days": days,
         "lines": lines,
         "trams": sorted(trams & lines.keys(), key=line_sort),
-        # Dated depot changes across the editions; zmiany/ keeps them past the feed's horizon.
-        "editions": sorted({date.isoformat() for date, _code in editions.values()}),
-        "changes": changes,
     }
 
     if usable(payload):
-        DATA.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"{len(payload['lines'])} lines · depot coverage {coverage(payload):.1%}", file=sys.stderr)
-        store_changes(changes, {date.isoformat(): code for date, code in editions.values()}, payload)
+        store_snapshots(calendar, editions, slots, shared_lines(blocks), version, today)
+        snaps = load_snapshots()
+        # Dated depot changes across the stored snapshots; zmiany/ keeps them past those.
+        payload["changes"] = changes = find_changes(snaps)
+        print(f"{len(snaps)} snapshots · {len(changes)} changes", file=sys.stderr)
+        DATA.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        store_changes(changes, snaps, payload, today)
     else:
         got = len(payload.get("lines", {}))
         print(f"WARNING: fresh build unusable ({got} lines, coverage {coverage(payload):.1%}); "
@@ -1349,8 +1580,7 @@ def main():
         # The stale changes are left out of zmiany/: it already has what they would add.
         print(f"using committed data from {payload['generated']}", file=sys.stderr)
 
-    # Temporarily: the 2026-12-06 changes are not shown; zmiany/ still keeps every date.
-    write_site(payload, [e for e in load_changes() if e["date"] != "2026-12-06"])
+    write_site(payload, load_changes())
 
 
 if __name__ == "__main__":

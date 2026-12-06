@@ -28,17 +28,18 @@ jobs:
           python-version: "3.12"
       - name: Build site
         run: python3 build.py
-      # One file per change date, kept in the repo so that a date stays listed once the
-      # feed has moved past it. A push with GITHUB_TOKEN starts no new run.
+      # One file per change date (zmiany/) and one snapshot of who runs each brigade per day
+      # (stan/), kept in the repo: a date stays listed once the feed has moved past it, and
+      # the changes are worked out from the snapshots. A push with GITHUB_TOKEN starts no new run.
       - name: Keep change dates
         if: github.repository == 'mccartney/przydzial-brygad' && github.ref == 'refs/heads/main'
         run: |
-          git add zmiany
+          git add zmiany stan
           git diff --cached --quiet && exit 0
           git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
               commit -q -m "Zmiany przydziału z feedu $(date -u +%F)"
-          # build.py also rewrites the committed brygady.json; only zmiany/ goes back to
+          # build.py also rewrites the committed brygady.json; only zmiany/ and stan/ go back to
           # main, and the site is already in public/, so drop the rest before rebasing.
           git checkout -- .
           git pull -q --rebase origin main
