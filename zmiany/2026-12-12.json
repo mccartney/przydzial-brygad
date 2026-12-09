@@ -3,9 +3,10 @@
   "code": "SbS",
   "group": "swiateczny",
   "found": "2026-12-05",
-  "updated": "2026-12-06",
-  "feedVersion": "2026-12-06 05:23:58",
+  "updated": "2026-12-09",
+  "feedVersion": "2026-12-09 08:50:30",
   "depots": {
+    "R-1": "R-1 Woronicza (dawne R-7)",
     "R-3": "R-3 Ostrobramska (dawne R-10)",
     "PKS Grodzisk": "PKS Grodzisk Mazowiecki",
     "Wola": "R-1 Wola (tramwaje)",
@@ -306,6 +307,46 @@
       "group": "swiateczny",
       "old": "Żoliborz",
       "new": "Mokotów"
+    },
+    {
+      "date": "2026-12-12",
+      "line": "165",
+      "brigade": "1",
+      "group": "swiateczny",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-12",
+      "line": "165",
+      "brigade": "2",
+      "group": "swiateczny",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-12",
+      "line": "165",
+      "brigade": "3",
+      "group": "swiateczny",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-12",
+      "line": "165",
+      "brigade": "4",
+      "group": "swiateczny",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-12",
+      "line": "165",
+      "brigade": "260",
+      "group": "swiateczny",
+      "old": "R-1",
+      "new": null
     },
     {
       "date": "2026-12-12",
