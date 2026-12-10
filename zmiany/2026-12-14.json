@@ -3,9 +3,11 @@
   "code": "PcS",
   "group": "powszedni",
   "found": "2026-12-06",
-  "feedVersion": "2026-12-06 05:23:58",
+  "updated": "2026-12-10",
+  "feedVersion": "2026-12-10 12:27:53",
   "depots": {
     "R-2": "R-2 Kleszczowa (dawne R-11)",
+    "R-3": "R-3 Ostrobramska (dawne R-10)",
     "R-4": "R-4 Stalowa (dawne R-13)",
     "R-6": "R-6 Płochocińska (dawne R-14)",
     "Mobilis": "Mobilis",
@@ -92,6 +94,38 @@
       "group": "powszedni",
       "old": "Relobus",
       "new": "R-2"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "123",
+      "brigade": "4",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": "R-3"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "123",
+      "brigade": "7",
+      "group": "powszedni",
+      "old": "R-3",
+      "new": null
+    },
+    {
+      "date": "2026-12-14",
+      "line": "123",
+      "brigade": "07",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "123",
+      "brigade": "09",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": null
     },
     {
       "date": "2026-12-14",

@@ -3,11 +3,11 @@
   "code": "SbS",
   "group": "swiateczny",
   "found": "2026-12-05",
-  "updated": "2026-12-09",
-  "feedVersion": "2026-12-09 08:50:30",
+  "updated": "2026-12-10",
+  "feedVersion": "2026-12-10 12:27:53",
   "depots": {
-    "R-1": "R-1 Woronicza (dawne R-7)",
     "R-3": "R-3 Ostrobramska (dawne R-10)",
+    "R-4": "R-4 Stalowa (dawne R-13)",
     "PKS Grodzisk": "PKS Grodzisk Mazowiecki",
     "Wola": "R-1 Wola (tramwaje)",
     "Praga": "R-2 Praga (tramwaje)",
@@ -310,46 +310,6 @@
     },
     {
       "date": "2026-12-12",
-      "line": "165",
-      "brigade": "1",
-      "group": "swiateczny",
-      "old": "R-1",
-      "new": null
-    },
-    {
-      "date": "2026-12-12",
-      "line": "165",
-      "brigade": "2",
-      "group": "swiateczny",
-      "old": "R-1",
-      "new": null
-    },
-    {
-      "date": "2026-12-12",
-      "line": "165",
-      "brigade": "3",
-      "group": "swiateczny",
-      "old": "R-1",
-      "new": null
-    },
-    {
-      "date": "2026-12-12",
-      "line": "165",
-      "brigade": "4",
-      "group": "swiateczny",
-      "old": "R-1",
-      "new": null
-    },
-    {
-      "date": "2026-12-12",
-      "line": "165",
-      "brigade": "260",
-      "group": "swiateczny",
-      "old": "R-1",
-      "new": null
-    },
-    {
-      "date": "2026-12-12",
       "line": "256",
       "brigade": "3",
       "group": "swiateczny",
@@ -387,6 +347,14 @@
       "group": "swiateczny",
       "old": "R-3",
       "new": null
+    },
+    {
+      "date": "2026-12-12",
+      "line": "ŚW",
+      "brigade": "M1",
+      "group": "swiateczny",
+      "old": null,
+      "new": "R-4"
     }
   ]
 }

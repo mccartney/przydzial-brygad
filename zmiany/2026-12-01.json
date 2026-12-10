@@ -3,7 +3,8 @@
   "code": "PcS",
   "group": "powszedni",
   "found": "2026-11-23",
-  "feedVersion": "2026-11-23 04:54:38",
+  "updated": "2026-12-10",
+  "feedVersion": "2026-12-10 12:27:53",
   "depots": {
     "R-1": "R-1 Woronicza (dawne R-7)",
     "R-2": "R-2 Kleszczowa (dawne R-11)",
@@ -253,7 +254,8 @@
       "brigade": "2",
       "group": "powszedni",
       "old": "R-2",
-      "new": "R-4"
+      "new": "R-4",
+      "until": "2026-12-11"
     },
     {
       "date": "2026-12-01",
@@ -261,7 +263,8 @@
       "brigade": "3",
       "group": "powszedni",
       "old": "R-2",
-      "new": "R-4"
+      "new": "R-4",
+      "until": "2026-12-11"
     },
     {
       "date": "2026-12-01",
