@@ -3,7 +3,8 @@
   "code": "SbS",
   "group": "swiateczny",
   "found": "2026-12-11",
-  "feedVersion": "2026-12-11 13:14:53",
+  "updated": "2026-12-12",
+  "feedVersion": "2026-12-12 13:25:38",
   "depots": {
     "R-2": "R-2 Kleszczowa (dawne R-11)",
     "Mobilis": "Mobilis",
@@ -11,14 +12,6 @@
   },
   "trams": [],
   "changes": [
-    {
-      "date": "2026-12-19",
-      "line": "263",
-      "brigade": "M1",
-      "group": "swiateczny",
-      "old": "Relobus",
-      "new": null
-    },
     {
       "date": "2026-12-19",
       "line": "C40",

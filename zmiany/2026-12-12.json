@@ -3,8 +3,8 @@
   "code": "SbS",
   "group": "swiateczny",
   "found": "2026-12-05",
-  "updated": "2026-12-11",
-  "feedVersion": "2026-12-11 13:14:53",
+  "updated": "2026-12-12",
+  "feedVersion": "2026-12-12 13:25:38",
   "depots": {
     "R-1": "R-1 Woronicza (dawne R-7)",
     "R-2": "R-2 Kleszczowa (dawne R-11)",
@@ -635,62 +635,6 @@
     },
     {
       "date": "2026-12-12",
-      "line": "211+900",
-      "brigade": "455",
-      "group": "swiateczny",
-      "old": "Relobus",
-      "new": null
-    },
-    {
-      "date": "2026-12-12",
-      "line": "211+900",
-      "brigade": "456",
-      "group": "swiateczny",
-      "old": "Relobus",
-      "new": null
-    },
-    {
-      "date": "2026-12-12",
-      "line": "211+900",
-      "brigade": "457",
-      "group": "swiateczny",
-      "old": "Relobus",
-      "new": null
-    },
-    {
-      "date": "2026-12-12",
-      "line": "211+900",
-      "brigade": "458",
-      "group": "swiateczny",
-      "old": "Relobus",
-      "new": null
-    },
-    {
-      "date": "2026-12-12",
-      "line": "211+900",
-      "brigade": "459",
-      "group": "swiateczny",
-      "old": "Relobus",
-      "new": null
-    },
-    {
-      "date": "2026-12-12",
-      "line": "211+900",
-      "brigade": "460",
-      "group": "swiateczny",
-      "old": "Relobus",
-      "new": null
-    },
-    {
-      "date": "2026-12-12",
-      "line": "211+900",
-      "brigade": "461",
-      "group": "swiateczny",
-      "old": "Relobus",
-      "new": null
-    },
-    {
-      "date": "2026-12-12",
       "line": "256",
       "brigade": "3",
       "group": "swiateczny",
@@ -868,6 +812,15 @@
       "old": "R-2",
       "new": null,
       "from": "2026-12-13"
+    },
+    {
+      "date": "2026-12-12",
+      "line": "Z23",
+      "brigade": "1",
+      "group": "swiateczny",
+      "old": null,
+      "new": "R-3",
+      "until": "2026-12-13"
     },
     {
       "date": "2026-12-12",

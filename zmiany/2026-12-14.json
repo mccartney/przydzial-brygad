@@ -3,8 +3,8 @@
   "code": "PcS",
   "group": "powszedni",
   "found": "2026-12-06",
-  "updated": "2026-12-10",
-  "feedVersion": "2026-12-10 12:27:53",
+  "updated": "2026-12-12",
+  "feedVersion": "2026-12-12 13:25:38",
   "depots": {
     "R-2": "R-2 Kleszczowa (dawne R-11)",
     "R-3": "R-3 Ostrobramska (dawne R-10)",
@@ -358,6 +358,22 @@
       "group": "powszedni",
       "old": null,
       "new": "Relobus"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "Z23",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2026-12-14",
+      "line": "ŚW",
+      "brigade": "M1",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
     }
   ]
 }
