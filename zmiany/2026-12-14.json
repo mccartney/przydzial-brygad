@@ -3,8 +3,8 @@
   "code": "PcS",
   "group": "powszedni",
   "found": "2026-12-06",
-  "updated": "2026-12-12",
-  "feedVersion": "2026-12-12 13:25:38",
+  "updated": "2026-12-13",
+  "feedVersion": "2026-12-13 11:14:57",
   "depots": {
     "R-2": "R-2 Kleszczowa (dawne R-11)",
     "R-3": "R-3 Ostrobramska (dawne R-10)",
@@ -101,7 +101,8 @@
       "brigade": "4",
       "group": "powszedni",
       "old": "R-4",
-      "new": "R-3"
+      "new": "R-3",
+      "until": "2026-12-15"
     },
     {
       "date": "2026-12-14",
@@ -109,7 +110,8 @@
       "brigade": "7",
       "group": "powszedni",
       "old": "R-3",
-      "new": null
+      "new": null,
+      "until": "2026-12-15"
     },
     {
       "date": "2026-12-14",
@@ -117,7 +119,8 @@
       "brigade": "07",
       "group": "powszedni",
       "old": null,
-      "new": "R-4"
+      "new": "R-4",
+      "until": "2026-12-15"
     },
     {
       "date": "2026-12-14",
@@ -125,7 +128,8 @@
       "brigade": "09",
       "group": "powszedni",
       "old": "R-4",
-      "new": null
+      "new": null,
+      "until": "2026-12-15"
     },
     {
       "date": "2026-12-14",
@@ -365,7 +369,8 @@
       "brigade": "1",
       "group": "powszedni",
       "old": null,
-      "new": "R-3"
+      "new": "R-3",
+      "until": "2026-12-15"
     },
     {
       "date": "2026-12-14",
@@ -373,7 +378,8 @@
       "brigade": "M1",
       "group": "powszedni",
       "old": null,
-      "new": "R-4"
+      "new": "R-4",
+      "until": "2026-12-18"
     }
   ]
 }
