@@ -1,0 +1,460 @@
+{
+  "date": "2026-12-23",
+  "code": "PtS",
+  "group": "powszedni",
+  "found": "2026-12-15",
+  "feedVersion": "2026-12-15 18:18:53",
+  "depots": {
+    "R-1": "R-1 Woronicza (dawne R-7)",
+    "R-2": "R-2 Kleszczowa (dawne R-11)",
+    "R-3": "R-3 Ostrobramska (dawne R-10)",
+    "R-4": "R-4 Stalowa (dawne R-13)",
+    "R-6": "R-6 Płochocińska (dawne R-14)",
+    "Mobilis": "Mobilis",
+    "PKS Grodzisk": "PKS Grodzisk Mazowiecki",
+    "Relobus": "Relobus"
+  },
+  "trams": [],
+  "changes": [
+    {
+      "date": "2026-12-23",
+      "line": "114",
+      "brigade": "21",
+      "group": "powszedni",
+      "old": "R-6",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "114",
+      "brigade": "22",
+      "group": "powszedni",
+      "old": "R-6",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "114",
+      "brigade": "23",
+      "group": "powszedni",
+      "old": "R-6",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "121+185",
+      "brigade": "432",
+      "group": "powszedni",
+      "old": "Mobilis",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "142",
+      "brigade": "06",
+      "group": "powszedni",
+      "old": "PKS Grodzisk",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "142",
+      "brigade": "07",
+      "group": "powszedni",
+      "old": "PKS Grodzisk",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "142",
+      "brigade": "08",
+      "group": "powszedni",
+      "old": "PKS Grodzisk",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "152",
+      "brigade": "795",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "167+320",
+      "brigade": "771",
+      "group": "powszedni",
+      "old": "Mobilis",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "177+320",
+      "brigade": "787",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "185",
+      "brigade": "9",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2026-12-23",
+      "line": "192",
+      "brigade": "775",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2026-12-23",
+      "line": "192+209+809+815",
+      "brigade": "573",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "201",
+      "brigade": "4",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "201",
+      "brigade": "04",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-23",
+      "line": "209",
+      "brigade": "2",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2026-12-23",
+      "line": "209",
+      "brigade": "3",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2026-12-23",
+      "line": "209",
+      "brigade": "04",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2026-12-23",
+      "line": "209+809+815",
+      "brigade": "572",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "209+809+815",
+      "brigade": "776",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "263",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "308",
+      "brigade": "01",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "308",
+      "brigade": "02",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "320+523",
+      "brigade": "714",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "332",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": "R-6",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "356",
+      "brigade": "01",
+      "group": "powszedni",
+      "old": "PKS Grodzisk",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "356",
+      "brigade": "02",
+      "group": "powszedni",
+      "old": "PKS Grodzisk",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "356",
+      "brigade": "03",
+      "group": "powszedni",
+      "old": "PKS Grodzisk",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "401",
+      "brigade": "4",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "R-1"
+    },
+    {
+      "date": "2026-12-23",
+      "line": "401",
+      "brigade": "6",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-23",
+      "line": "401",
+      "brigade": "8",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "R-1"
+    },
+    {
+      "date": "2026-12-23",
+      "line": "401",
+      "brigade": "9",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "401",
+      "brigade": "09",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-23",
+      "line": "401",
+      "brigade": "015",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "R-1"
+    },
+    {
+      "date": "2026-12-23",
+      "line": "401",
+      "brigade": "018",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-23",
+      "line": "401",
+      "brigade": "027",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "401",
+      "brigade": "028",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "518",
+      "brigade": "08",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "518",
+      "brigade": "09",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "518",
+      "brigade": "010",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "518",
+      "brigade": "011",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "737",
+      "brigade": "04",
+      "group": "powszedni",
+      "old": "Mobilis",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "809",
+      "brigade": "01",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "809+815",
+      "brigade": "571",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "809+815",
+      "brigade": "775",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "E-2",
+      "brigade": "01",
+      "group": "powszedni",
+      "old": "R-3",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "E-2",
+      "brigade": "02",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "E-2",
+      "brigade": "03",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "E-2",
+      "brigade": "04",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "E-2",
+      "brigade": "05",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "E-2",
+      "brigade": "06",
+      "group": "powszedni",
+      "old": "R-3",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "E-2",
+      "brigade": "07",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "E-2",
+      "brigade": "08",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "E-2",
+      "brigade": "09",
+      "group": "powszedni",
+      "old": "R-3",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "E-2",
+      "brigade": "010",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": null
+    }
+  ]
+}
