@@ -3,10 +3,12 @@
   "code": "SbS",
   "group": "swiateczny",
   "found": "2026-12-11",
-  "updated": "2026-12-12",
-  "feedVersion": "2026-12-12 13:25:38",
+  "updated": "2026-12-17",
+  "feedVersion": "2026-12-17 04:30:46",
   "depots": {
     "R-2": "R-2 Kleszczowa (dawne R-11)",
+    "R-3": "R-3 Ostrobramska (dawne R-10)",
+    "R-4": "R-4 Stalowa (dawne R-13)",
     "Mobilis": "Mobilis",
     "Relobus": "Relobus"
   },
@@ -14,11 +16,21 @@
   "changes": [
     {
       "date": "2026-12-19",
+      "line": "507",
+      "brigade": "4",
+      "group": "swiateczny",
+      "old": "R-4",
+      "new": "R-3",
+      "until": "2026-12-20"
+    },
+    {
+      "date": "2026-12-19",
       "line": "C40",
       "brigade": "M1",
       "group": "swiateczny",
       "old": null,
-      "new": "R-2"
+      "new": "R-2",
+      "until": "2026-12-24"
     },
     {
       "date": "2026-12-19",
@@ -26,7 +38,8 @@
       "brigade": "M2",
       "group": "swiateczny",
       "old": null,
-      "new": "R-2"
+      "new": "R-2",
+      "until": "2026-12-24"
     },
     {
       "date": "2026-12-19",
@@ -34,7 +47,8 @@
       "brigade": "M3",
       "group": "swiateczny",
       "old": null,
-      "new": "R-2"
+      "new": "R-2",
+      "until": "2026-12-24"
     },
     {
       "date": "2026-12-19",
@@ -42,7 +56,8 @@
       "brigade": "M4",
       "group": "swiateczny",
       "old": null,
-      "new": "R-2"
+      "new": "R-2",
+      "until": "2026-12-24"
     },
     {
       "date": "2026-12-19",
