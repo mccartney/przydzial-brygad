@@ -3,8 +3,8 @@
   "code": "SbS",
   "group": "swiateczny",
   "found": "2026-12-11",
-  "updated": "2026-12-17",
-  "feedVersion": "2026-12-17 04:30:46",
+  "updated": "2026-12-18",
+  "feedVersion": "2026-12-18 03:42:16",
   "depots": {
     "R-2": "R-2 Kleszczowa (dawne R-11)",
     "R-3": "R-3 Ostrobramska (dawne R-10)",
@@ -20,8 +20,7 @@
       "brigade": "4",
       "group": "swiateczny",
       "old": "R-4",
-      "new": "R-3",
-      "until": "2026-12-20"
+      "new": "R-3"
     },
     {
       "date": "2026-12-19",

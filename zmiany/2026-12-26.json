@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-26",
+  "code": "NdS",
+  "group": "swiateczny",
+  "found": "2026-12-18",
+  "feedVersion": "2026-12-18 03:42:16",
+  "depots": {
+    "Mokotów": "R-3 Mokotów (tramwaje)"
+  },
+  "trams": [
+    "M"
+  ],
+  "changes": [
+    {
+      "date": "2026-12-26",
+      "line": "M",
+      "brigade": "1",
+      "group": "swiateczny",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2026-12-26",
+      "line": "M",
+      "brigade": "2",
+      "group": "swiateczny",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2026-12-26",
+      "line": "M",
+      "brigade": "3",
+      "group": "swiateczny",
+      "old": null,
+      "new": "Mokotów"
+    }
+  ]
+}

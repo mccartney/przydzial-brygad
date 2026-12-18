@@ -3,8 +3,8 @@
   "code": "NdS",
   "group": "swiateczny",
   "found": "2026-12-16",
-  "updated": "2026-12-17",
-  "feedVersion": "2026-12-17 04:30:46",
+  "updated": "2026-12-18",
+  "feedVersion": "2026-12-18 03:42:16",
   "depots": {
     "R-1": "R-1 Woronicza (dawne R-7)",
     "R-2": "R-2 Kleszczowa (dawne R-11)",
@@ -3028,6 +3028,15 @@
       "brigade": "1",
       "group": "swiateczny",
       "old": "R-6",
+      "new": "R-2",
+      "until": "2026-12-24"
+    },
+    {
+      "date": "2026-12-24",
+      "line": "186",
+      "brigade": "2",
+      "group": "swiateczny",
+      "old": "R-2",
       "new": null,
       "until": "2026-12-24"
     },
@@ -3043,7 +3052,7 @@
     {
       "date": "2026-12-24",
       "line": "186",
-      "brigade": "M1",
+      "brigade": "M2",
       "group": "swiateczny",
       "old": null,
       "new": "R-6",
@@ -4705,6 +4714,24 @@
       "group": "swiateczny",
       "old": "R-2",
       "new": null
+    },
+    {
+      "date": "2026-12-24",
+      "line": "N31+N37",
+      "brigade": "164",
+      "group": "swiateczny",
+      "old": null,
+      "new": "R-1",
+      "until": "2026-12-24"
+    },
+    {
+      "date": "2026-12-24",
+      "line": "N31+N37",
+      "brigade": "264",
+      "group": "swiateczny",
+      "old": "R-1",
+      "new": null,
+      "until": "2026-12-24"
     },
     {
       "date": "2026-12-24",
