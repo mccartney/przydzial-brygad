@@ -487,8 +487,8 @@ def find_changes(snaps):
 
     Announcements then go on as few dates as possible: in order of `hi`, a change whose
     window holds no announcement yet starts one on its `hi`, and every change is listed
-    under the earliest announcement in its window, with its own first day ("from") when
-    that is later. A change undone within TEMPORARY_DAYS (back to the same depot, or
+    under the announcement on its `hi` if there is one, else under the earliest one in its
+    window, with its own first day ("from"). A change undone within TEMPORARY_DAYS (back to the same depot, or
     the brigade running again) is listed once with the last day it was seen changed ("until") and its return
     is left out.
 
@@ -579,7 +579,9 @@ def find_changes(snaps):
     changes = {}  # (date, brigade, group, old, new, from, until) -> {line: lines shared with}
     for f in kept:
         group, (line, brigade), old, new, lo, hi = f
-        date = min(a for a in anchors[group] if lo < a <= hi)
+        # Its own first day when that is an announcement anyway (new on Wednesday 23 December,
+        # a Friday timetable day, goes there and not under Monday's changes "from 23.12").
+        date = hi if hi in anchors[group] else min(a for a in anchors[group] if lo < a <= hi)
         # The lines it shares the vehicle with, on a day it runs.
         partners = snaps[hi if new else lo]["shared"].get((line, brigade), {line})
         changes.setdefault((date, brigade, group, old, new, hi if hi != date else None, until.get(f)),

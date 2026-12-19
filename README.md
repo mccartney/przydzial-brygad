@@ -37,7 +37,9 @@ Zapowiedź to dzień, od którego coś się zmienia, osobno dla dni powszednich 
   wszystkie dni jej grupy (DP albo DŚ), nie tylko przez ten sam rozkład — więc zmiana od
   poniedziałku nie wraca jako nowa w piątek, a sobotnia w niedzielę.
 - Brygada kursująca tylko w niektóre dni (np. tylko w piątki) trafia do najbliższej zapowiedzi
-  w swoim oknie z dopiskiem, np. `(od pt 11.12)`; zapowiedzi jest tak mało, jak się da, ale
+  w swoim oknie z dopiskiem, np. `(od pt 11.12)` — chyba że w jej pierwszym dniu i tak jest
+  zapowiedź, wtedy trafia do niej (nowe brygady rozkładu piątkowego w śr 23.12 są pod 23.12,
+  nie pod zmianami od poniedziałku 21.12); zapowiedzi jest tak mało, jak się da, ale
   zmiana naprawdę od innego dnia (np. linia 135 od środy po zmianach od wtorku) dostaje własną.
 - Zmiana cofnięta w ciągu dwóch tygodni jest pokazana raz, jako czasowa: `R-3 → R-4 (do wt 1.12)`,
   `zawieszenie do czw 31.12` zamiast likwidacji; jej powrót nie jest osobną zmianą.
