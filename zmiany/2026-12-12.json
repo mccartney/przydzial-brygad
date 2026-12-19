@@ -3,8 +3,8 @@
   "code": "SbS",
   "group": "swiateczny",
   "found": "2026-12-05",
-  "updated": "2026-12-17",
-  "feedVersion": "2026-12-17 04:30:46",
+  "updated": "2026-12-19",
+  "feedVersion": "2026-12-19 03:28:53",
   "depots": {
     "R-1": "R-1 Woronicza (dawne R-7)",
     "R-2": "R-2 Kleszczowa (dawne R-11)",
@@ -702,7 +702,8 @@
       "group": "swiateczny",
       "old": "R-3",
       "new": "R-6",
-      "from": "2026-12-13"
+      "from": "2026-12-13",
+      "until": "2026-12-24"
     },
     {
       "date": "2026-12-12",
@@ -711,7 +712,8 @@
       "group": "swiateczny",
       "old": "R-4",
       "new": null,
-      "from": "2026-12-13"
+      "from": "2026-12-13",
+      "until": "2026-12-24"
     },
     {
       "date": "2026-12-12",
@@ -720,7 +722,8 @@
       "group": "swiateczny",
       "old": "R-4",
       "new": "R-3",
-      "from": "2026-12-13"
+      "from": "2026-12-13",
+      "until": "2026-12-20"
     },
     {
       "date": "2026-12-12",

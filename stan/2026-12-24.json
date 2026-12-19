@@ -716,14 +716,14 @@
    "5": "R-4"
   },
   "179": {
-   "3": "PKS Grodzisk",
+   "1": "PKS Grodzisk",
    "4": "PKS Grodzisk",
+   "5": "PKS Grodzisk",
    "6": "PKS Grodzisk",
-   "7": "PKS Grodzisk",
    "259": "R-1",
    "592": "PKS Grodzisk",
-   "M1": "PKS Grodzisk",
-   "M5": "PKS Grodzisk",
+   "M3": "PKS Grodzisk",
+   "M7": "PKS Grodzisk",
    "M8": "PKS Grodzisk"
   },
   "180": {
@@ -2401,5 +2401,5 @@
    "N72/189"
   ]
  ],
- "feedVersion": "2026-12-18 03:42:16"
+ "feedVersion": "2026-12-19 03:28:53"
 }

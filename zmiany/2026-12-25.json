@@ -3,8 +3,8 @@
   "code": "NdS",
   "group": "swiateczny",
   "found": "2026-12-17",
-  "updated": "2026-12-18",
-  "feedVersion": "2026-12-18 03:42:16",
+  "updated": "2026-12-19",
+  "feedVersion": "2026-12-19 03:28:53",
   "depots": {
     "R-1": "R-1 Woronicza (dawne R-7)",
     "R-2": "R-2 Kleszczowa (dawne R-11)",
@@ -37,6 +37,14 @@
     },
     {
       "date": "2026-12-25",
+      "line": "104",
+      "brigade": "2",
+      "group": "swiateczny",
+      "old": "R-6",
+      "new": "Relobus"
+    },
+    {
+      "date": "2026-12-25",
       "line": "122+177",
       "brigade": "483",
       "group": "swiateczny",
@@ -56,6 +64,14 @@
       "line": "122+177",
       "brigade": "489",
       "group": "swiateczny",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2026-12-25",
+      "line": "122+177",
+      "brigade": "489",
+      "group": "swiateczny",
       "old": "R-2",
       "new": "R-4"
     },
@@ -64,8 +80,24 @@
       "line": "122+177",
       "brigade": "490",
       "group": "swiateczny",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-25",
+      "line": "122+177",
+      "brigade": "490",
+      "group": "swiateczny",
       "old": "R-4",
       "new": "R-2"
+    },
+    {
+      "date": "2026-12-25",
+      "line": "122+177",
+      "brigade": "491",
+      "group": "swiateczny",
+      "old": null,
+      "new": "R-4"
     },
     {
       "date": "2026-12-25",
@@ -101,6 +133,14 @@
     },
     {
       "date": "2026-12-25",
+      "line": "143",
+      "brigade": "3",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": "R-3"
+    },
+    {
+      "date": "2026-12-25",
       "line": "172",
       "brigade": "1",
       "group": "swiateczny",
@@ -110,9 +150,25 @@
     {
       "date": "2026-12-25",
       "line": "172",
+      "brigade": "1",
+      "group": "swiateczny",
+      "old": "R-1",
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-25",
+      "line": "172",
       "brigade": "2",
       "group": "swiateczny",
       "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-25",
+      "line": "172",
+      "brigade": "2",
+      "group": "swiateczny",
+      "old": "R-1",
       "new": "R-2"
     },
     {
@@ -134,9 +190,25 @@
     {
       "date": "2026-12-25",
       "line": "172",
+      "brigade": "6",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": "R-1"
+    },
+    {
+      "date": "2026-12-25",
+      "line": "172",
       "brigade": "7",
       "group": "swiateczny",
       "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2026-12-25",
+      "line": "172",
+      "brigade": "7",
+      "group": "swiateczny",
+      "old": "R-2",
       "new": "R-1"
     },
     {
@@ -182,9 +254,25 @@
     {
       "date": "2026-12-25",
       "line": "523",
+      "brigade": "3",
+      "group": "swiateczny",
+      "old": "R-3",
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-25",
+      "line": "523",
       "brigade": "4",
       "group": "swiateczny",
       "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2026-12-25",
+      "line": "523",
+      "brigade": "4",
+      "group": "swiateczny",
+      "old": "R-2",
       "new": "R-3"
     },
     {
@@ -194,6 +282,50 @@
       "group": "swiateczny",
       "old": null,
       "new": "R-2"
+    },
+    {
+      "date": "2026-12-25",
+      "line": "523",
+      "brigade": "5",
+      "group": "swiateczny",
+      "old": "R-3",
+      "new": "R-2"
+    },
+    {
+      "date": "2026-12-25",
+      "line": "C40",
+      "brigade": "M1",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": null,
+      "from": "2026-12-27"
+    },
+    {
+      "date": "2026-12-25",
+      "line": "C40",
+      "brigade": "M2",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": null,
+      "from": "2026-12-27"
+    },
+    {
+      "date": "2026-12-25",
+      "line": "C40",
+      "brigade": "M3",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": null,
+      "from": "2026-12-27"
+    },
+    {
+      "date": "2026-12-25",
+      "line": "C40",
+      "brigade": "M4",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": null,
+      "from": "2026-12-27"
     }
   ]
 }
