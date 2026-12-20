@@ -3,8 +3,8 @@
   "code": "PcS",
   "group": "powszedni",
   "found": "2026-12-06",
-  "updated": "2026-12-13",
-  "feedVersion": "2026-12-13 11:14:57",
+  "updated": "2026-12-20",
+  "feedVersion": "2026-12-20 03:16:01",
   "depots": {
     "R-2": "R-2 Kleszczowa (dawne R-11)",
     "R-3": "R-3 Ostrobramska (dawne R-10)",
@@ -249,7 +249,8 @@
       "brigade": "764",
       "group": "powszedni",
       "old": null,
-      "new": "Mobilis"
+      "new": "Mobilis",
+      "until": "2026-12-23"
     },
     {
       "date": "2026-12-14",
