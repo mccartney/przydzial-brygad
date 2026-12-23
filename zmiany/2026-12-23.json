@@ -3,8 +3,8 @@
   "code": "PtS",
   "group": "powszedni",
   "found": "2026-12-15",
-  "updated": "2026-12-22",
-  "feedVersion": "2026-12-22 05:07:42",
+  "updated": "2026-12-23",
+  "feedVersion": "2026-12-23 04:33:49",
   "depots": {
     "R-1": "R-1 Woronicza (dawne R-7)",
     "R-2": "R-2 Kleszczowa (dawne R-11)",
@@ -131,11 +131,12 @@
     },
     {
       "date": "2026-12-23",
-      "line": "192+209+809+815",
+      "line": "192+209",
       "brigade": "573",
       "group": "powszedni",
       "old": "R-1",
-      "new": null
+      "new": null,
+      "until": "2026-12-23"
     },
     {
       "date": "2026-12-23",
@@ -151,7 +152,8 @@
       "brigade": "04",
       "group": "powszedni",
       "old": null,
-      "new": "R-2"
+      "new": "R-2",
+      "until": "2026-12-23"
     },
     {
       "date": "2026-12-23",
@@ -159,7 +161,8 @@
       "brigade": "2",
       "group": "powszedni",
       "old": null,
-      "new": "R-1"
+      "new": "R-1",
+      "until": "2026-12-23"
     },
     {
       "date": "2026-12-23",
@@ -167,7 +170,8 @@
       "brigade": "3",
       "group": "powszedni",
       "old": null,
-      "new": "R-1"
+      "new": "R-1",
+      "until": "2026-12-23"
     },
     {
       "date": "2026-12-23",
@@ -179,11 +183,12 @@
     },
     {
       "date": "2026-12-23",
-      "line": "209+809+815",
+      "line": "209",
       "brigade": "572",
       "group": "powszedni",
       "old": "R-1",
-      "new": null
+      "new": null,
+      "until": "2026-12-23"
     },
     {
       "date": "2026-12-23",
@@ -263,7 +268,8 @@
       "brigade": "4",
       "group": "powszedni",
       "old": "R-2",
-      "new": "R-1"
+      "new": "R-1",
+      "until": "2026-12-23"
     },
     {
       "date": "2026-12-23",
@@ -303,7 +309,8 @@
       "brigade": "015",
       "group": "powszedni",
       "old": "R-2",
-      "new": "R-1"
+      "new": "R-1",
+      "until": "2026-12-23"
     },
     {
       "date": "2026-12-23",
@@ -381,6 +388,22 @@
       "date": "2026-12-23",
       "line": "809+815",
       "brigade": "571",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "809+815",
+      "brigade": "572",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": null
+    },
+    {
+      "date": "2026-12-23",
+      "line": "809+815",
+      "brigade": "573",
       "group": "powszedni",
       "old": "R-1",
       "new": null
