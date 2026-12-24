@@ -1,0 +1,64 @@
+{
+  "date": "2027-01-01",
+  "code": "NdS",
+  "group": "swiateczny",
+  "found": "2026-12-24",
+  "feedVersion": "2026-12-24 04:37:55",
+  "depots": {
+    "R-3": "R-3 Ostrobramska (dawne R-10)",
+    "R-4": "R-4 Stalowa (dawne R-13)",
+    "PKS Grodzisk": "PKS Grodzisk Mazowiecki",
+    "Relobus": "Relobus"
+  },
+  "trams": [],
+  "changes": [
+    {
+      "date": "2027-01-01",
+      "line": "210",
+      "brigade": "2",
+      "group": "swiateczny",
+      "old": "R-4",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-01",
+      "line": "719",
+      "brigade": "1",
+      "group": "swiateczny",
+      "old": "Relobus",
+      "new": null
+    },
+    {
+      "date": "2027-01-01",
+      "line": "719",
+      "brigade": "2",
+      "group": "swiateczny",
+      "old": "Relobus",
+      "new": null
+    },
+    {
+      "date": "2027-01-01",
+      "line": "N01",
+      "brigade": "7",
+      "group": "swiateczny",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-01",
+      "line": "N02",
+      "brigade": "6",
+      "group": "swiateczny",
+      "old": "PKS Grodzisk",
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-01",
+      "line": "N03",
+      "brigade": "5",
+      "group": "swiateczny",
+      "old": "R-4",
+      "new": "PKS Grodzisk"
+    }
+  ]
+}
