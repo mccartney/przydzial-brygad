@@ -3,7 +3,8 @@
   "code": "SbS",
   "group": "swiateczny",
   "found": "2026-12-25",
-  "feedVersion": "2026-12-25 04:19:31",
+  "updated": "2026-12-26",
+  "feedVersion": "2026-12-26 04:16:33",
   "depots": {
     "R-1": "R-1 Woronicza (dawne R-7)",
     "R-2": "R-2 Kleszczowa (dawne R-11)",
@@ -52,6 +53,14 @@
       "line": "114",
       "brigade": "5",
       "group": "swiateczny",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-02",
+      "line": "114",
+      "brigade": "5",
+      "group": "swiateczny",
       "old": "Relobus",
       "new": "R-4"
     },
@@ -60,8 +69,24 @@
       "line": "114",
       "brigade": "6",
       "group": "swiateczny",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-02",
+      "line": "114",
+      "brigade": "6",
+      "group": "swiateczny",
       "old": "Relobus",
       "new": "R-6"
+    },
+    {
+      "date": "2027-01-02",
+      "line": "114",
+      "brigade": "7",
+      "group": "swiateczny",
+      "old": null,
+      "new": "R-4"
     },
     {
       "date": "2027-01-02",
@@ -129,6 +154,14 @@
     },
     {
       "date": "2027-01-02",
+      "line": "143",
+      "brigade": "9",
+      "group": "swiateczny",
+      "old": "R-3",
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-02",
       "line": "189",
       "brigade": "8",
       "group": "swiateczny",
@@ -140,8 +173,24 @@
       "line": "189",
       "brigade": "11",
       "group": "swiateczny",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-02",
+      "line": "189",
+      "brigade": "11",
+      "group": "swiateczny",
       "old": "R-1",
       "new": "R-2"
+    },
+    {
+      "date": "2027-01-02",
+      "line": "189",
+      "brigade": "12",
+      "group": "swiateczny",
+      "old": null,
+      "new": "R-1"
     },
     {
       "date": "2027-01-02",
@@ -181,6 +230,14 @@
       "brigade": "2",
       "group": "swiateczny",
       "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-02",
+      "line": "527",
+      "brigade": "2",
+      "group": "swiateczny",
+      "old": "R-4",
       "new": "R-6"
     },
     {

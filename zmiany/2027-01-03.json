@@ -1,0 +1,97 @@
+{
+  "date": "2027-01-03",
+  "code": "NdS",
+  "group": "swiateczny",
+  "found": "2026-12-26",
+  "feedVersion": "2026-12-26 04:16:33",
+  "depots": {
+    "R-2": "R-2 Kleszczowa (dawne R-11)",
+    "R-3": "R-3 Ostrobramska (dawne R-10)",
+    "R-4": "R-4 Stalowa (dawne R-13)",
+    "R-6": "R-6 Płochocińska (dawne R-14)",
+    "Mobilis": "Mobilis"
+  },
+  "trams": [],
+  "changes": [
+    {
+      "date": "2027-01-03",
+      "line": "134",
+      "brigade": "1",
+      "group": "swiateczny",
+      "old": "R-4",
+      "new": null
+    },
+    {
+      "date": "2027-01-03",
+      "line": "134",
+      "brigade": "2",
+      "group": "swiateczny",
+      "old": "R-4",
+      "new": null
+    },
+    {
+      "date": "2027-01-03",
+      "line": "134",
+      "brigade": "3",
+      "group": "swiateczny",
+      "old": "R-4",
+      "new": null
+    },
+    {
+      "date": "2027-01-03",
+      "line": "134",
+      "brigade": "4",
+      "group": "swiateczny",
+      "old": "R-4",
+      "new": null
+    },
+    {
+      "date": "2027-01-03",
+      "line": "509",
+      "brigade": "M11",
+      "group": "swiateczny",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-03",
+      "line": "509",
+      "brigade": "M12",
+      "group": "swiateczny",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-03",
+      "line": "509",
+      "brigade": "M13",
+      "group": "swiateczny",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-03",
+      "line": "509",
+      "brigade": "M14",
+      "group": "swiateczny",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-03",
+      "line": "509",
+      "brigade": "M15",
+      "group": "swiateczny",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-03",
+      "line": "714",
+      "brigade": "651",
+      "group": "swiateczny",
+      "old": "Mobilis",
+      "new": "R-2"
+    }
+  ]
+}
