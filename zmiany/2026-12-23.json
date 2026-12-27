@@ -3,8 +3,8 @@
   "code": "PtS",
   "group": "powszedni",
   "found": "2026-12-15",
-  "updated": "2026-12-23",
-  "feedVersion": "2026-12-23 04:33:49",
+  "updated": "2026-12-27",
+  "feedVersion": "2026-12-27 03:44:39",
   "depots": {
     "R-1": "R-1 Woronicza (dawne R-7)",
     "R-2": "R-2 Kleszczowa (dawne R-11)",
@@ -23,7 +23,8 @@
       "brigade": "21",
       "group": "powszedni",
       "old": "R-6",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -31,7 +32,8 @@
       "brigade": "22",
       "group": "powszedni",
       "old": "R-6",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -39,7 +41,8 @@
       "brigade": "23",
       "group": "powszedni",
       "old": "R-6",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -47,7 +50,8 @@
       "brigade": "432",
       "group": "powszedni",
       "old": "Mobilis",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -55,7 +59,8 @@
       "brigade": "06",
       "group": "powszedni",
       "old": "PKS Grodzisk",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -63,7 +68,8 @@
       "brigade": "07",
       "group": "powszedni",
       "old": "PKS Grodzisk",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -71,7 +77,8 @@
       "brigade": "08",
       "group": "powszedni",
       "old": "PKS Grodzisk",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -79,7 +86,8 @@
       "brigade": "795",
       "group": "powszedni",
       "old": "R-4",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -87,7 +95,8 @@
       "brigade": "771",
       "group": "powszedni",
       "old": "Mobilis",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -111,7 +120,8 @@
       "brigade": "787",
       "group": "powszedni",
       "old": "R-2",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -119,7 +129,8 @@
       "brigade": "9",
       "group": "powszedni",
       "old": null,
-      "new": "Mobilis"
+      "new": "Mobilis",
+      "until": "2026-12-31"
     },
     {
       "date": "2026-12-23",
@@ -127,7 +138,8 @@
       "brigade": "775",
       "group": "powszedni",
       "old": null,
-      "new": "R-1"
+      "new": "R-1",
+      "until": "2026-12-31"
     },
     {
       "date": "2026-12-23",
@@ -144,7 +156,8 @@
       "brigade": "4",
       "group": "powszedni",
       "old": "R-2",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -179,7 +192,8 @@
       "brigade": "04",
       "group": "powszedni",
       "old": null,
-      "new": "R-1"
+      "new": "R-1",
+      "until": "2026-12-31"
     },
     {
       "date": "2026-12-23",
@@ -196,7 +210,8 @@
       "brigade": "776",
       "group": "powszedni",
       "old": "R-1",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -204,7 +219,8 @@
       "brigade": "1",
       "group": "powszedni",
       "old": "Relobus",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -212,7 +228,8 @@
       "brigade": "01",
       "group": "powszedni",
       "old": "R-1",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -220,7 +237,8 @@
       "brigade": "02",
       "group": "powszedni",
       "old": "R-1",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -228,7 +246,8 @@
       "brigade": "714",
       "group": "powszedni",
       "old": "R-2",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -236,7 +255,8 @@
       "brigade": "1",
       "group": "powszedni",
       "old": "R-6",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -244,7 +264,8 @@
       "brigade": "01",
       "group": "powszedni",
       "old": "PKS Grodzisk",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -252,7 +273,8 @@
       "brigade": "02",
       "group": "powszedni",
       "old": "PKS Grodzisk",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -260,7 +282,8 @@
       "brigade": "03",
       "group": "powszedni",
       "old": "PKS Grodzisk",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -277,7 +300,8 @@
       "brigade": "6",
       "group": "powszedni",
       "old": "R-1",
-      "new": "R-2"
+      "new": "R-2",
+      "until": "2026-12-31"
     },
     {
       "date": "2026-12-23",
@@ -285,7 +309,8 @@
       "brigade": "8",
       "group": "powszedni",
       "old": "R-2",
-      "new": "R-1"
+      "new": "R-1",
+      "until": "2026-12-31"
     },
     {
       "date": "2026-12-23",
@@ -293,7 +318,8 @@
       "brigade": "9",
       "group": "powszedni",
       "old": "R-1",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -301,7 +327,8 @@
       "brigade": "09",
       "group": "powszedni",
       "old": null,
-      "new": "R-2"
+      "new": "R-2",
+      "until": "2026-12-31"
     },
     {
       "date": "2026-12-23",
@@ -326,7 +353,8 @@
       "brigade": "027",
       "group": "powszedni",
       "old": "R-1",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -334,7 +362,8 @@
       "brigade": "028",
       "group": "powszedni",
       "old": "R-1",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -342,7 +371,8 @@
       "brigade": "08",
       "group": "powszedni",
       "old": "R-4",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -350,7 +380,8 @@
       "brigade": "09",
       "group": "powszedni",
       "old": "R-4",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -358,7 +389,8 @@
       "brigade": "010",
       "group": "powszedni",
       "old": "R-4",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -366,7 +398,8 @@
       "brigade": "011",
       "group": "powszedni",
       "old": "R-4",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -374,7 +407,8 @@
       "brigade": "04",
       "group": "powszedni",
       "old": "Mobilis",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -382,7 +416,8 @@
       "brigade": "01",
       "group": "powszedni",
       "old": "R-1",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -390,7 +425,8 @@
       "brigade": "571",
       "group": "powszedni",
       "old": "R-1",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -398,7 +434,8 @@
       "brigade": "572",
       "group": "powszedni",
       "old": "R-1",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -406,7 +443,8 @@
       "brigade": "573",
       "group": "powszedni",
       "old": "R-1",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -414,7 +452,8 @@
       "brigade": "775",
       "group": "powszedni",
       "old": "R-1",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -422,7 +461,8 @@
       "brigade": "01",
       "group": "powszedni",
       "old": "R-3",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -430,7 +470,8 @@
       "brigade": "02",
       "group": "powszedni",
       "old": "R-1",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -438,7 +479,8 @@
       "brigade": "03",
       "group": "powszedni",
       "old": "R-1",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -446,7 +488,8 @@
       "brigade": "04",
       "group": "powszedni",
       "old": "R-1",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -454,7 +497,8 @@
       "brigade": "05",
       "group": "powszedni",
       "old": "R-1",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -462,7 +506,8 @@
       "brigade": "06",
       "group": "powszedni",
       "old": "R-3",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -470,7 +515,8 @@
       "brigade": "07",
       "group": "powszedni",
       "old": "R-1",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -478,7 +524,8 @@
       "brigade": "08",
       "group": "powszedni",
       "old": "R-4",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -486,7 +533,8 @@
       "brigade": "09",
       "group": "powszedni",
       "old": "R-3",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     },
     {
       "date": "2026-12-23",
@@ -494,7 +542,8 @@
       "brigade": "010",
       "group": "powszedni",
       "old": "R-4",
-      "new": null
+      "new": null,
+      "until": "2026-12-30"
     }
   ]
 }

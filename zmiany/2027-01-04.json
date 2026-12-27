@@ -1,0 +1,508 @@
+{
+  "date": "2027-01-04",
+  "code": "PcS",
+  "group": "powszedni",
+  "found": "2026-12-27",
+  "feedVersion": "2026-12-27 03:44:39",
+  "depots": {
+    "R-1": "R-1 Woronicza (dawne R-7)",
+    "R-2": "R-2 Kleszczowa (dawne R-11)",
+    "R-3": "R-3 Ostrobramska (dawne R-10)",
+    "R-4": "R-4 Stalowa (dawne R-13)",
+    "R-6": "R-6 Płochocińska (dawne R-14)",
+    "Mobilis": "Mobilis",
+    "PKS Grodzisk": "PKS Grodzisk Mazowiecki",
+    "Relobus": "Relobus"
+  },
+  "trams": [],
+  "changes": [
+    {
+      "date": "2027-01-04",
+      "line": "105",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "105",
+      "brigade": "2",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "105",
+      "brigade": "3",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "105",
+      "brigade": "4",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "105",
+      "brigade": "5",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "105",
+      "brigade": "6",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "105",
+      "brigade": "07",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "105",
+      "brigade": "08",
+      "group": "powszedni",
+      "old": null,
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "105",
+      "brigade": "09",
+      "group": "powszedni",
+      "old": null,
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "105+719",
+      "brigade": "770",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "119",
+      "brigade": "08",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "143",
+      "brigade": "09",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "143",
+      "brigade": "010",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "143",
+      "brigade": "011",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "150",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": "Mobilis",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "150",
+      "brigade": "08",
+      "group": "powszedni",
+      "old": "Mobilis",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "170",
+      "brigade": "5",
+      "group": "powszedni",
+      "old": null,
+      "new": "PKS Grodzisk"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "170",
+      "brigade": "05",
+      "group": "powszedni",
+      "old": "PKS Grodzisk",
+      "new": null
+    },
+    {
+      "date": "2027-01-04",
+      "line": "170+171",
+      "brigade": "470",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "184",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "184",
+      "brigade": "2",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "184",
+      "brigade": "3",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "184",
+      "brigade": "5",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "184",
+      "brigade": "6",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "184",
+      "brigade": "7",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "184",
+      "brigade": "8",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "184",
+      "brigade": "9",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "184",
+      "brigade": "010",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "184",
+      "brigade": "011",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "184",
+      "brigade": "012",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "184+186",
+      "brigade": "493",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "193",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "193",
+      "brigade": "2",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "193",
+      "brigade": "3",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "193",
+      "brigade": "4",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "193",
+      "brigade": "5",
+      "group": "powszedni",
+      "old": "Relobus",
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "210",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "210",
+      "brigade": "2",
+      "group": "powszedni",
+      "old": "R-6",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "210",
+      "brigade": "3",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "210",
+      "brigade": "4",
+      "group": "powszedni",
+      "old": "R-6",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "210",
+      "brigade": "5",
+      "group": "powszedni",
+      "old": "R-6",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "210",
+      "brigade": "6",
+      "group": "powszedni",
+      "old": "R-6",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "213",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": "PKS Grodzisk",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "213",
+      "brigade": "2",
+      "group": "powszedni",
+      "old": "PKS Grodzisk",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "213",
+      "brigade": "3",
+      "group": "powszedni",
+      "old": "PKS Grodzisk",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "213",
+      "brigade": "4",
+      "group": "powszedni",
+      "old": "PKS Grodzisk",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "401",
+      "brigade": "024",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "401",
+      "brigade": "025",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "401",
+      "brigade": "026",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "401",
+      "brigade": "029",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "502",
+      "brigade": "09",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "509",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "509",
+      "brigade": "2",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "509",
+      "brigade": "6",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "514",
+      "brigade": "4",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "714+719",
+      "brigade": "764",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "736",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": "R-6",
+      "new": "PKS Grodzisk"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "736",
+      "brigade": "2",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": "PKS Grodzisk"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "N01",
+      "brigade": "7",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "N02",
+      "brigade": "6",
+      "group": "powszedni",
+      "old": "PKS Grodzisk",
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "N03",
+      "brigade": "5",
+      "group": "powszedni",
+      "old": "R-4",
+      "new": "PKS Grodzisk"
+    }
+  ]
+}
