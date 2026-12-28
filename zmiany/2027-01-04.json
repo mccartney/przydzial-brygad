@@ -3,7 +3,8 @@
   "code": "PcS",
   "group": "powszedni",
   "found": "2026-12-27",
-  "feedVersion": "2026-12-27 03:44:39",
+  "updated": "2026-12-28",
+  "feedVersion": "2026-12-28 04:06:59",
   "depots": {
     "R-1": "R-1 Woronicza (dawne R-7)",
     "R-2": "R-2 Kleszczowa (dawne R-11)",
@@ -12,10 +13,1226 @@
     "R-6": "R-6 Płochocińska (dawne R-14)",
     "Mobilis": "Mobilis",
     "PKS Grodzisk": "PKS Grodzisk Mazowiecki",
-    "Relobus": "Relobus"
+    "Relobus": "Relobus",
+    "Wola": "R-1 Wola (tramwaje)",
+    "Praga": "R-2 Praga (tramwaje)",
+    "Mokotów": "R-3 Mokotów (tramwaje)",
+    "Żoliborz": "R-4 Żoliborz (tramwaje)",
+    "Annopol": "R-5 Annopol (tramwaje)"
   },
-  "trams": [],
+  "trams": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "6",
+    "7",
+    "9",
+    "10",
+    "11",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "31",
+    "33"
+  ],
   "changes": [
+    {
+      "date": "2027-01-04",
+      "line": "1",
+      "brigade": "11",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "1",
+      "brigade": "12",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "1",
+      "brigade": "13",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "1",
+      "brigade": "015",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "1",
+      "brigade": "016",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "1",
+      "brigade": "017",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "1",
+      "brigade": "31",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "1",
+      "brigade": "32",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "1",
+      "brigade": "034",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "1",
+      "brigade": "035",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "1",
+      "brigade": "036",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "2",
+      "brigade": "9",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "2",
+      "brigade": "10",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "2",
+      "brigade": "011",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "2",
+      "brigade": "012",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "2",
+      "brigade": "013",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "3",
+      "brigade": "9",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "3",
+      "brigade": "011",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "3",
+      "brigade": "012",
+      "group": "powszedni",
+      "old": null,
+      "new": "Praga"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "4",
+      "brigade": "12",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "4",
+      "brigade": "13",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "4",
+      "brigade": "016",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "4",
+      "brigade": "017",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "4",
+      "brigade": "018",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "6",
+      "brigade": "11",
+      "group": "powszedni",
+      "old": null,
+      "new": "Praga"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "6",
+      "brigade": "12",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "6",
+      "brigade": "015",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "6",
+      "brigade": "016",
+      "group": "powszedni",
+      "old": null,
+      "new": "Praga"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "6",
+      "brigade": "017",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "7",
+      "brigade": "8",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "7",
+      "brigade": "010",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "7",
+      "brigade": "011",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "7",
+      "brigade": "012",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "9",
+      "brigade": "10",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "9",
+      "brigade": "11",
+      "group": "powszedni",
+      "old": null,
+      "new": "Praga"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "9",
+      "brigade": "014",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "9",
+      "brigade": "015",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "9",
+      "brigade": "016",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "9",
+      "brigade": "29",
+      "group": "powszedni",
+      "old": null,
+      "new": "Praga"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "9",
+      "brigade": "30",
+      "group": "powszedni",
+      "old": null,
+      "new": "Praga"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "9",
+      "brigade": "032",
+      "group": "powszedni",
+      "old": null,
+      "new": "Praga"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "9",
+      "brigade": "033",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "10",
+      "brigade": "12",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "10",
+      "brigade": "13",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "10",
+      "brigade": "015",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "10",
+      "brigade": "016",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "10",
+      "brigade": "017",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "11",
+      "brigade": "8",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "11",
+      "brigade": "9",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "11",
+      "brigade": "014",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "11",
+      "brigade": "015",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "11",
+      "brigade": "016",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "11",
+      "brigade": "021",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "11",
+      "brigade": "022",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "11",
+      "brigade": "023",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "13",
+      "brigade": "7",
+      "group": "powszedni",
+      "old": null,
+      "new": "Praga"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "13",
+      "brigade": "010",
+      "group": "powszedni",
+      "old": null,
+      "new": "Praga"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "14",
+      "brigade": "9",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "14",
+      "brigade": "011",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "14",
+      "brigade": "012",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "14",
+      "brigade": "013",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "15",
+      "brigade": "11",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "15",
+      "brigade": "12",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "15",
+      "brigade": "014",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "15",
+      "brigade": "015",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "16",
+      "brigade": "014",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "16",
+      "brigade": "015",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "16",
+      "brigade": "016",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "16",
+      "brigade": "017",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "16",
+      "brigade": "21",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "16",
+      "brigade": "22",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "16",
+      "brigade": "23",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "16",
+      "brigade": "24",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "16",
+      "brigade": "25",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "16",
+      "brigade": "26",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "16",
+      "brigade": "27",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "16",
+      "brigade": "28",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "16",
+      "brigade": "029",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "17",
+      "brigade": "13",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "17",
+      "brigade": "14",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "17",
+      "brigade": "017",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "17",
+      "brigade": "018",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "17",
+      "brigade": "019",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "17",
+      "brigade": "020",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "17",
+      "brigade": "021",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "17",
+      "brigade": "29",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "17",
+      "brigade": "30",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "17",
+      "brigade": "31",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "17",
+      "brigade": "034",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "17",
+      "brigade": "035",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "17",
+      "brigade": "036",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "17",
+      "brigade": "037",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "17",
+      "brigade": "038",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "18",
+      "brigade": "11",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "18",
+      "brigade": "12",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "18",
+      "brigade": "015",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "18",
+      "brigade": "016",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "18",
+      "brigade": "017",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "18",
+      "brigade": "018",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "19",
+      "brigade": "12",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "19",
+      "brigade": "13",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "19",
+      "brigade": "015",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "19",
+      "brigade": "016",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "19",
+      "brigade": "017",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "19",
+      "brigade": "018",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "20",
+      "brigade": "10",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "20",
+      "brigade": "11",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "20",
+      "brigade": "013",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "20",
+      "brigade": "014",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "20",
+      "brigade": "015",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "22",
+      "brigade": "10",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "22",
+      "brigade": "11",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "22",
+      "brigade": "12",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "22",
+      "brigade": "013",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "22",
+      "brigade": "014",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "22",
+      "brigade": "015",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "22",
+      "brigade": "016",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "23",
+      "brigade": "8",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "23",
+      "brigade": "9",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "23",
+      "brigade": "011",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "23",
+      "brigade": "012",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "24",
+      "brigade": "12",
+      "group": "powszedni",
+      "old": null,
+      "new": "Praga"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "24",
+      "brigade": "015",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "24",
+      "brigade": "016",
+      "group": "powszedni",
+      "old": null,
+      "new": "Praga"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "24",
+      "brigade": "017",
+      "group": "powszedni",
+      "old": null,
+      "new": "Praga"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "24",
+      "brigade": "018",
+      "group": "powszedni",
+      "old": null,
+      "new": "Praga"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "25",
+      "brigade": "10",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "25",
+      "brigade": "012",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "25",
+      "brigade": "013",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "25",
+      "brigade": "014",
+      "group": "powszedni",
+      "old": null,
+      "new": "Annopol"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "26",
+      "brigade": "13",
+      "group": "powszedni",
+      "old": null,
+      "new": "Praga"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "26",
+      "brigade": "14",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "26",
+      "brigade": "15",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "26",
+      "brigade": "018",
+      "group": "powszedni",
+      "old": null,
+      "new": "Praga"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "26",
+      "brigade": "019",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "26",
+      "brigade": "020",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "26",
+      "brigade": "021",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "27",
+      "brigade": "7",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "27",
+      "brigade": "08",
+      "group": "powszedni",
+      "old": null,
+      "new": "Wola"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "28",
+      "brigade": "11",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "28",
+      "brigade": "12",
+      "group": "powszedni",
+      "old": null,
+      "new": "Praga"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "28",
+      "brigade": "014",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "28",
+      "brigade": "015",
+      "group": "powszedni",
+      "old": null,
+      "new": "Praga"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "28",
+      "brigade": "016",
+      "group": "powszedni",
+      "old": null,
+      "new": "Praga"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "31",
+      "brigade": "05",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "33",
+      "brigade": "10",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "33",
+      "brigade": "012",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mokotów"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "33",
+      "brigade": "013",
+      "group": "powszedni",
+      "old": null,
+      "new": "Żoliborz"
+    },
     {
       "date": "2027-01-04",
       "line": "105",
@@ -98,11 +1315,259 @@
     },
     {
       "date": "2027-01-04",
+      "line": "106",
+      "brigade": "010",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "106",
+      "brigade": "011",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "114",
+      "brigade": "8",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "114",
+      "brigade": "9",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "114",
+      "brigade": "10",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "114",
+      "brigade": "011",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "114",
+      "brigade": "012",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
       "line": "119",
       "brigade": "08",
       "group": "powszedni",
       "old": null,
       "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "122",
+      "brigade": "5",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "122",
+      "brigade": "9",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "122",
+      "brigade": "10",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "122",
+      "brigade": "11",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "122",
+      "brigade": "012",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "122",
+      "brigade": "013",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "122",
+      "brigade": "014",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "122",
+      "brigade": "015",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "122",
+      "brigade": "016",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "122+177",
+      "brigade": "677",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "125",
+      "brigade": "5",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "125",
+      "brigade": "06",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "125",
+      "brigade": "07",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "126+256",
+      "brigade": "795",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "130",
+      "brigade": "3",
+      "group": "powszedni",
+      "old": null,
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "130",
+      "brigade": "04",
+      "group": "powszedni",
+      "old": null,
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "131",
+      "brigade": "011",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "134",
+      "brigade": "04",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "140+340",
+      "brigade": "568",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "140+340",
+      "brigade": "725",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "140+340",
+      "brigade": "726",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "140+340",
+      "brigade": "727",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "140+340",
+      "brigade": "746",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "140+340",
+      "brigade": "747",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
     },
     {
       "date": "2027-01-04",
@@ -130,6 +1595,14 @@
     },
     {
       "date": "2027-01-04",
+      "line": "149",
+      "brigade": "2",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2027-01-04",
       "line": "150",
       "brigade": "1",
       "group": "powszedni",
@@ -143,6 +1616,86 @@
       "group": "powszedni",
       "old": "Mobilis",
       "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "160+527",
+      "brigade": "513",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "160+527",
+      "brigade": "514",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "160+527",
+      "brigade": "515",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "160+527",
+      "brigade": "516",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "160+527",
+      "brigade": "517",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "160+527",
+      "brigade": "518",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "160+527",
+      "brigade": "519",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "160+527",
+      "brigade": "715",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "160+527",
+      "brigade": "716",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "160+527",
+      "brigade": "758",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
     },
     {
       "date": "2027-01-04",
@@ -167,6 +1720,246 @@
       "group": "powszedni",
       "old": null,
       "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "171",
+      "brigade": "2",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "171",
+      "brigade": "3",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "171",
+      "brigade": "4",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "171",
+      "brigade": "5",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "171",
+      "brigade": "6",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "173",
+      "brigade": "012",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "173",
+      "brigade": "013",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "176",
+      "brigade": "05",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "176",
+      "brigade": "06",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "177",
+      "brigade": "6",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "177",
+      "brigade": "07",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "177",
+      "brigade": "08",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "177",
+      "brigade": "09",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "177",
+      "brigade": "010",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "178",
+      "brigade": "C13",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "178",
+      "brigade": "C14",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "178",
+      "brigade": "C15",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "182",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "182",
+      "brigade": "2",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "182",
+      "brigade": "3",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "182",
+      "brigade": "4",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "182",
+      "brigade": "5",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "182",
+      "brigade": "6",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "182",
+      "brigade": "7",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "182",
+      "brigade": "8",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "182",
+      "brigade": "9",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "182",
+      "brigade": "010",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "182",
+      "brigade": "011",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "182",
+      "brigade": "012",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "183",
+      "brigade": "07",
+      "group": "powszedni",
+      "old": null,
+      "new": "PKS Grodzisk"
     },
     {
       "date": "2027-01-04",
@@ -266,6 +2059,158 @@
     },
     {
       "date": "2027-01-04",
+      "line": "185",
+      "brigade": "014",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "185",
+      "brigade": "015",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "186",
+      "brigade": "D30",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "186",
+      "brigade": "D31",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "186",
+      "brigade": "D32",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "187",
+      "brigade": "10",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "187",
+      "brigade": "11",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "187",
+      "brigade": "12",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "187",
+      "brigade": "013",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "189",
+      "brigade": "D31",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "189",
+      "brigade": "D32",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "189",
+      "brigade": "D33",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "189",
+      "brigade": "D34",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "189",
+      "brigade": "D35",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "192",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "192",
+      "brigade": "2",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "192",
+      "brigade": "3",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "192",
+      "brigade": "05",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "192",
+      "brigade": "06",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
       "line": "193",
       "brigade": "1",
       "group": "powszedni",
@@ -302,6 +2247,62 @@
       "brigade": "5",
       "group": "powszedni",
       "old": "Relobus",
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "197",
+      "brigade": "08",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "197",
+      "brigade": "09",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "197",
+      "brigade": "010",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "197",
+      "brigade": "011",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "204",
+      "brigade": "06",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "204",
+      "brigade": "07",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "208",
+      "brigade": "06",
+      "group": "powszedni",
+      "old": null,
       "new": "R-1"
     },
     {
@@ -354,6 +2355,30 @@
     },
     {
       "date": "2027-01-04",
+      "line": "212",
+      "brigade": "4",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "212",
+      "brigade": "5",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "212",
+      "brigade": "06",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
       "line": "213",
       "brigade": "1",
       "group": "powszedni",
@@ -383,6 +2408,310 @@
       "group": "powszedni",
       "old": "PKS Grodzisk",
       "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "225",
+      "brigade": "01",
+      "group": "powszedni",
+      "old": null,
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "225",
+      "brigade": "02",
+      "group": "powszedni",
+      "old": null,
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "225",
+      "brigade": "03",
+      "group": "powszedni",
+      "old": null,
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "225",
+      "brigade": "04",
+      "group": "powszedni",
+      "old": null,
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "228",
+      "brigade": "5",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "228",
+      "brigade": "6",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "228",
+      "brigade": "07",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "256",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "256",
+      "brigade": "2",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "256",
+      "brigade": "03",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "319",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "319",
+      "brigade": "2",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "319",
+      "brigade": "3",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "319",
+      "brigade": "4",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "319",
+      "brigade": "5",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "319",
+      "brigade": "06",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "319",
+      "brigade": "07",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "319",
+      "brigade": "08",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "319",
+      "brigade": "09",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "326",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "326",
+      "brigade": "2",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "326",
+      "brigade": "3",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "326",
+      "brigade": "4",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "326",
+      "brigade": "5",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "326",
+      "brigade": "06",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "326",
+      "brigade": "07",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "340",
+      "brigade": "01",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "340",
+      "brigade": "02",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "340",
+      "brigade": "03",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "340",
+      "brigade": "04",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "340",
+      "brigade": "05",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "340",
+      "brigade": "06",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "340",
+      "brigade": "07",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "401",
+      "brigade": "019",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "401",
+      "brigade": "020",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "401",
+      "brigade": "021",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "401",
+      "brigade": "022",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "401",
+      "brigade": "023",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
     },
     {
       "date": "2027-01-04",
@@ -418,11 +2747,51 @@
     },
     {
       "date": "2027-01-04",
+      "line": "500",
+      "brigade": "D10",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
       "line": "502",
       "brigade": "09",
       "group": "powszedni",
       "old": "R-1",
       "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "507",
+      "brigade": "09",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "507",
+      "brigade": "010",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "507",
+      "brigade": "011",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "507",
+      "brigade": "012",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
     },
     {
       "date": "2027-01-04",
@@ -458,8 +2827,368 @@
     },
     {
       "date": "2027-01-04",
+      "line": "520",
+      "brigade": "D21",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "520",
+      "brigade": "D22",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "520",
+      "brigade": "D23",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "520",
+      "brigade": "D24",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "521",
+      "brigade": "8",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "521",
+      "brigade": "9",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "521",
+      "brigade": "10",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "521",
+      "brigade": "11",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "521",
+      "brigade": "012",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "521",
+      "brigade": "013",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "521",
+      "brigade": "014",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "521",
+      "brigade": "015",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "521",
+      "brigade": "016",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "521",
+      "brigade": "017",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "521",
+      "brigade": "018",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "523",
+      "brigade": "022",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "523",
+      "brigade": "023",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-3"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "523",
+      "brigade": "024",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "523",
+      "brigade": "025",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "523",
+      "brigade": "026",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "523",
+      "brigade": "027",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "523",
+      "brigade": "028",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "527",
+      "brigade": "011",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "527",
+      "brigade": "012",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-6"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "527",
+      "brigade": "013",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-4"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "709",
+      "brigade": "2",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "709",
+      "brigade": "011",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "709",
+      "brigade": "012",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "709",
+      "brigade": "013",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "710",
+      "brigade": "06",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "710",
+      "brigade": "07",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "710",
+      "brigade": "08",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "710",
+      "brigade": "09",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "710",
+      "brigade": "010",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "710+742",
+      "brigade": "731",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "710+742",
+      "brigade": "732",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "714",
+      "brigade": "1",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "714",
+      "brigade": "2",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "714",
+      "brigade": "3",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "714",
+      "brigade": "04",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "714",
+      "brigade": "05",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "714",
+      "brigade": "06",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2027-01-04",
       "line": "714+719",
       "brigade": "764",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "719",
+      "brigade": "08",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "719",
+      "brigade": "09",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "719+729",
+      "brigade": "655",
       "group": "powszedni",
       "old": null,
       "new": "Mobilis"
@@ -479,6 +3208,30 @@
       "group": "powszedni",
       "old": "R-4",
       "new": "PKS Grodzisk"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "739",
+      "brigade": "011",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "739",
+      "brigade": "012",
+      "group": "powszedni",
+      "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "742",
+      "brigade": "04",
+      "group": "powszedni",
+      "old": null,
+      "new": "Mobilis"
     },
     {
       "date": "2027-01-04",
