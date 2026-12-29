@@ -3,10 +3,12 @@
   "code": "NdS",
   "group": "swiateczny",
   "found": "2026-12-24",
-  "feedVersion": "2026-12-24 04:37:55",
+  "updated": "2026-12-29",
+  "feedVersion": "2026-12-29 05:50:07",
   "depots": {
     "R-3": "R-3 Ostrobramska (dawne R-10)",
     "R-4": "R-4 Stalowa (dawne R-13)",
+    "Mobilis": "Mobilis",
     "PKS Grodzisk": "PKS Grodzisk Mazowiecki",
     "Relobus": "Relobus"
   },
@@ -26,15 +28,7 @@
       "brigade": "1",
       "group": "swiateczny",
       "old": "Relobus",
-      "new": null
-    },
-    {
-      "date": "2027-01-01",
-      "line": "719",
-      "brigade": "2",
-      "group": "swiateczny",
-      "old": "Relobus",
-      "new": null
+      "new": "Mobilis"
     },
     {
       "date": "2027-01-01",

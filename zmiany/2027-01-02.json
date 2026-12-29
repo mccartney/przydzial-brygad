@@ -3,15 +3,14 @@
   "code": "SbS",
   "group": "swiateczny",
   "found": "2026-12-25",
-  "updated": "2026-12-26",
-  "feedVersion": "2026-12-26 04:16:33",
+  "updated": "2026-12-29",
+  "feedVersion": "2026-12-29 05:50:07",
   "depots": {
     "R-1": "R-1 Woronicza (dawne R-7)",
     "R-2": "R-2 Kleszczowa (dawne R-11)",
     "R-3": "R-3 Ostrobramska (dawne R-10)",
     "R-4": "R-4 Stalowa (dawne R-13)",
     "R-6": "R-6 Płochocińska (dawne R-14)",
-    "Mobilis": "Mobilis",
     "Relobus": "Relobus"
   },
   "trams": [],
@@ -126,7 +125,8 @@
       "brigade": "4",
       "group": "swiateczny",
       "old": "R-2",
-      "new": "R-3"
+      "new": "R-3",
+      "until": "2027-01-03"
     },
     {
       "date": "2027-01-02",
@@ -134,7 +134,8 @@
       "brigade": "7",
       "group": "swiateczny",
       "old": "R-2",
-      "new": "R-3"
+      "new": "R-3",
+      "until": "2027-01-03"
     },
     {
       "date": "2027-01-02",
@@ -142,7 +143,8 @@
       "brigade": "8",
       "group": "swiateczny",
       "old": "R-3",
-      "new": "R-2"
+      "new": "R-2",
+      "until": "2027-01-03"
     },
     {
       "date": "2027-01-02",
@@ -150,7 +152,8 @@
       "brigade": "9",
       "group": "swiateczny",
       "old": null,
-      "new": "R-2"
+      "new": "R-2",
+      "until": "2027-01-03"
     },
     {
       "date": "2027-01-02",
@@ -230,7 +233,8 @@
       "brigade": "2",
       "group": "swiateczny",
       "old": null,
-      "new": "R-6"
+      "new": "R-6",
+      "until": "2027-01-03"
     },
     {
       "date": "2027-01-02",
@@ -246,7 +250,8 @@
       "brigade": "3",
       "group": "swiateczny",
       "old": null,
-      "new": "R-4"
+      "new": "R-4",
+      "until": "2027-01-03"
     },
     {
       "date": "2027-01-02",
@@ -254,15 +259,8 @@
       "brigade": "4",
       "group": "swiateczny",
       "old": null,
-      "new": "R-4"
-    },
-    {
-      "date": "2027-01-02",
-      "line": "719",
-      "brigade": "1",
-      "group": "swiateczny",
-      "old": "Relobus",
-      "new": "Mobilis"
+      "new": "R-4",
+      "until": "2027-01-03"
     }
   ]
 }

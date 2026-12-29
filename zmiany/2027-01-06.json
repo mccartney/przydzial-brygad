@@ -1,0 +1,54 @@
+{
+  "date": "2027-01-06",
+  "code": "NdS",
+  "group": "swiateczny",
+  "found": "2026-12-29",
+  "feedVersion": "2026-12-29 05:50:07",
+  "depots": {
+    "R-3": "R-3 Ostrobramska (dawne R-10)",
+    "R-4": "R-4 Stalowa (dawne R-13)"
+  },
+  "trams": [],
+  "changes": [
+    {
+      "date": "2027-01-06",
+      "line": "125",
+      "brigade": "1",
+      "group": "swiateczny",
+      "old": "R-3",
+      "new": null
+    },
+    {
+      "date": "2027-01-06",
+      "line": "125",
+      "brigade": "2",
+      "group": "swiateczny",
+      "old": "R-3",
+      "new": null
+    },
+    {
+      "date": "2027-01-06",
+      "line": "125",
+      "brigade": "3",
+      "group": "swiateczny",
+      "old": "R-3",
+      "new": null
+    },
+    {
+      "date": "2027-01-06",
+      "line": "125",
+      "brigade": "4",
+      "group": "swiateczny",
+      "old": "R-3",
+      "new": null
+    },
+    {
+      "date": "2027-01-06",
+      "line": "160+527",
+      "brigade": "807",
+      "group": "swiateczny",
+      "old": null,
+      "new": "R-4"
+    }
+  ]
+}
