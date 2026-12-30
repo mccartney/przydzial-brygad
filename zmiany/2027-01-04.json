@@ -3,8 +3,8 @@
   "code": "PcS",
   "group": "powszedni",
   "found": "2026-12-27",
-  "updated": "2026-12-28",
-  "feedVersion": "2026-12-28 04:06:59",
+  "updated": "2026-12-30",
+  "feedVersion": "2026-12-30 04:40:08",
   "depots": {
     "R-1": "R-1 Woronicza (dawne R-7)",
     "R-2": "R-2 Kleszczowa (dawne R-11)",
@@ -1300,9 +1300,25 @@
     {
       "date": "2027-01-04",
       "line": "105",
+      "brigade": "08",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "105",
       "brigade": "09",
       "group": "powszedni",
       "old": null,
+      "new": "Relobus"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "105",
+      "brigade": "09",
+      "group": "powszedni",
+      "old": "R-2",
       "new": "Relobus"
     },
     {
@@ -1575,6 +1591,14 @@
       "brigade": "09",
       "group": "powszedni",
       "old": null,
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "143",
+      "brigade": "09",
+      "group": "powszedni",
+      "old": "R-1",
       "new": "R-2"
     },
     {
@@ -2724,6 +2748,14 @@
     {
       "date": "2027-01-04",
       "line": "401",
+      "brigade": "024",
+      "group": "powszedni",
+      "old": "R-2",
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "401",
       "brigade": "025",
       "group": "powszedni",
       "old": null,
@@ -2732,9 +2764,25 @@
     {
       "date": "2027-01-04",
       "line": "401",
+      "brigade": "025",
+      "group": "powszedni",
+      "old": "R-1",
+      "new": "R-2"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "401",
       "brigade": "026",
       "group": "powszedni",
       "old": null,
+      "new": "R-1"
+    },
+    {
+      "date": "2027-01-04",
+      "line": "401",
+      "brigade": "026",
+      "group": "powszedni",
+      "old": "R-2",
       "new": "R-1"
     },
     {
