@@ -1,0 +1,241 @@
+{
+  "date": "2027-01-09",
+  "code": "SbS",
+  "group": "swiateczny",
+  "found": "2027-01-01",
+  "feedVersion": "2027-01-01 05:19:12",
+  "depots": {
+    "R-2": "R-2 Kleszczowa (dawne R-11)",
+    "R-3": "R-3 Ostrobramska (dawne R-10)",
+    "R-4": "R-4 Stalowa (dawne R-13)",
+    "R-6": "R-6 Płochocińska (dawne R-14)",
+    "PKS Grodzisk": "PKS Grodzisk Mazowiecki"
+  },
+  "trams": [],
+  "changes": [
+    {
+      "date": "2027-01-09",
+      "line": "122+177",
+      "brigade": "481",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "122+177",
+      "brigade": "482",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "122+177",
+      "brigade": "483",
+      "group": "swiateczny",
+      "old": "R-4",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "122+177",
+      "brigade": "484",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "122+177",
+      "brigade": "485",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "122+177",
+      "brigade": "486",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "122+177",
+      "brigade": "487",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "122+177",
+      "brigade": "488",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "122+177",
+      "brigade": "489",
+      "group": "swiateczny",
+      "old": "R-4",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "122+177",
+      "brigade": "490",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "122+177",
+      "brigade": "491",
+      "group": "swiateczny",
+      "old": "R-4",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "122+177",
+      "brigade": "492",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "143",
+      "brigade": "9",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "158",
+      "brigade": "1",
+      "group": "swiateczny",
+      "old": "R-3",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "158",
+      "brigade": "2",
+      "group": "swiateczny",
+      "old": "R-3",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "158",
+      "brigade": "3",
+      "group": "swiateczny",
+      "old": "R-2",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "158",
+      "brigade": "4",
+      "group": "swiateczny",
+      "old": "R-3",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "158",
+      "brigade": "5",
+      "group": "swiateczny",
+      "old": "R-3",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "158",
+      "brigade": "6",
+      "group": "swiateczny",
+      "old": "R-3",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "212",
+      "brigade": "1",
+      "group": "swiateczny",
+      "old": "R-4",
+      "new": "PKS Grodzisk"
+    },
+    {
+      "date": "2027-01-09",
+      "line": "212",
+      "brigade": "2",
+      "group": "swiateczny",
+      "old": "R-4",
+      "new": "PKS Grodzisk"
+    },
+    {
+      "date": "2027-01-09",
+      "line": "212",
+      "brigade": "3",
+      "group": "swiateczny",
+      "old": "R-4",
+      "new": "PKS Grodzisk"
+    },
+    {
+      "date": "2027-01-09",
+      "line": "212",
+      "brigade": "4",
+      "group": "swiateczny",
+      "old": null,
+      "new": "PKS Grodzisk"
+    },
+    {
+      "date": "2027-01-09",
+      "line": "212",
+      "brigade": "5",
+      "group": "swiateczny",
+      "old": null,
+      "new": "PKS Grodzisk"
+    },
+    {
+      "date": "2027-01-09",
+      "line": "527",
+      "brigade": "1",
+      "group": "swiateczny",
+      "old": "R-6",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "527",
+      "brigade": "2",
+      "group": "swiateczny",
+      "old": "R-6",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "527",
+      "brigade": "3",
+      "group": "swiateczny",
+      "old": "R-4",
+      "new": null
+    },
+    {
+      "date": "2027-01-09",
+      "line": "527",
+      "brigade": "4",
+      "group": "swiateczny",
+      "old": "R-4",
+      "new": null
+    }
+  ]
+}

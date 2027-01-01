@@ -3,8 +3,8 @@
   "code": "NdS",
   "group": "swiateczny",
   "found": "2026-12-16",
-  "updated": "2026-12-30",
-  "feedVersion": "2026-12-30 04:40:08",
+  "updated": "2027-01-01",
+  "feedVersion": "2027-01-01 05:19:12",
   "depots": {
     "R-1": "R-1 Woronicza (dawne R-7)",
     "R-2": "R-2 Kleszczowa (dawne R-11)",
@@ -3999,7 +3999,8 @@
       "group": "swiateczny",
       "old": "R-4",
       "new": null,
-      "from": "2026-12-27"
+      "from": "2026-12-27",
+      "until": "2027-01-03"
     },
     {
       "date": "2026-12-24",
@@ -4467,7 +4468,8 @@
       "group": "swiateczny",
       "old": "Mobilis",
       "new": null,
-      "from": "2026-12-27"
+      "from": "2026-12-27",
+      "until": "2027-01-03"
     },
     {
       "date": "2026-12-24",
@@ -4476,7 +4478,8 @@
       "group": "swiateczny",
       "old": "Mobilis",
       "new": null,
-      "from": "2026-12-27"
+      "from": "2026-12-27",
+      "until": "2027-01-03"
     },
     {
       "date": "2026-12-24",
@@ -4485,7 +4488,8 @@
       "group": "swiateczny",
       "old": "Mobilis",
       "new": null,
-      "from": "2026-12-27"
+      "from": "2026-12-27",
+      "until": "2027-01-03"
     },
     {
       "date": "2026-12-24",
@@ -4494,7 +4498,8 @@
       "group": "swiateczny",
       "old": "Mobilis",
       "new": null,
-      "from": "2026-12-27"
+      "from": "2026-12-27",
+      "until": "2027-01-03"
     },
     {
       "date": "2026-12-24",
@@ -4503,7 +4508,8 @@
       "group": "swiateczny",
       "old": "Mobilis",
       "new": null,
-      "from": "2026-12-27"
+      "from": "2026-12-27",
+      "until": "2027-01-03"
     },
     {
       "date": "2026-12-24",
@@ -5487,7 +5493,8 @@
       "group": "swiateczny",
       "old": "R-1",
       "new": null,
-      "from": "2026-12-27"
+      "from": "2026-12-27",
+      "until": "2027-01-03"
     },
     {
       "date": "2026-12-24",
@@ -5496,7 +5503,8 @@
       "group": "swiateczny",
       "old": "R-1",
       "new": null,
-      "from": "2026-12-27"
+      "from": "2026-12-27",
+      "until": "2027-01-03"
     },
     {
       "date": "2026-12-24",
@@ -5505,7 +5513,8 @@
       "group": "swiateczny",
       "old": "R-1",
       "new": null,
-      "from": "2026-12-27"
+      "from": "2026-12-27",
+      "until": "2027-01-03"
     },
     {
       "date": "2026-12-24",
@@ -5630,7 +5639,8 @@
       "group": "swiateczny",
       "old": "Mobilis",
       "new": null,
-      "from": "2026-12-27"
+      "from": "2026-12-27",
+      "until": "2027-01-03"
     },
     {
       "date": "2026-12-24",
